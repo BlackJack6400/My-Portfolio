@@ -11,23 +11,17 @@
 			<p class="footer-note">
 				{profile.title} · {profile.location}
 			</p>
-			<div class="status-pill">
-				<span class="status-dot" aria-hidden="true"></span>
-				<span>{profile.availability}</span>
-			</div>
 		</div>
 
 		<div class="footer-right">
 			<nav class="footer-links" aria-label="Footer navigation">
 				<a href="{base}/">Work</a>
 				<a href="{base}/resume">Resume</a>
-				<a href="{base}/about">About & Contact</a>
+				<a href="{base}/about">About</a>
 				<a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 				<a href="mailto:{profile.email}">Email</a>
 			</nav>
-			<p class="footer-meta mono">
-				© {year} {profile.displayName} · Built with SvelteKit & semantic tokens
-			</p>
+			<p class="footer-meta">© {year} {profile.displayName}</p>
 		</div>
 	</div>
 </footer>
@@ -36,30 +30,29 @@
 	.site-footer {
 		border-top: 1px solid var(--border-subtle);
 		background-color: var(--bg-surface);
-		padding-block: 44px;
-		margin-top: 48px;
+		padding-block: 36px;
+		margin-top: 40px;
 	}
 
 	.footer-inner {
 		display: flex;
 		justify-content: space-between;
-		align-items: flex-start;
-		gap: 32px;
+		align-items: center;
+		gap: 24px;
 		flex-wrap: wrap;
 	}
 
 	.footer-left {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
-		max-width: 460px;
+		gap: 4px;
 	}
 
 	.footer-brand {
-		font-size: 1.0625rem;
-		font-weight: 700;
+		font-family: 'Nunito', sans-serif;
+		font-size: 1.08rem;
+		font-weight: 800;
 		color: var(--ink-primary);
-		letter-spacing: -0.02em;
 	}
 
 	.footer-note {
@@ -67,42 +60,19 @@
 		color: var(--ink-muted);
 	}
 
-	.status-pill {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		margin-top: 4px;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: var(--success-ink);
-		background-color: var(--success-bg);
-		border: 1px solid var(--success-border);
-		padding: 5px 11px;
-		border-radius: 999px;
-		width: fit-content;
-	}
-
-	.status-dot {
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background-color: #10b981;
-		flex-shrink: 0;
-	}
-
 	.footer-right {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
-		gap: 14px;
+		gap: 10px;
 	}
 
 	.footer-links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 20px;
-		font-size: 0.9rem;
-		font-weight: 500;
+		gap: 18px;
+		font-size: 0.92rem;
+		font-weight: 600;
 	}
 
 	.footer-links a {
@@ -114,7 +84,7 @@
 	}
 
 	.footer-meta {
-		font-size: 0.75rem;
+		font-size: 0.8rem;
 		color: var(--ink-muted);
 	}
 

@@ -1,78 +1,95 @@
 /* ==========================================================================
-   Clean-Slate UX Design System Tokens
-   WCAG AA/AAA-conscious palette with Light & Dark theme parity
+   Friendly Coastal Design System Tokens
+   Palette: #0288D1 · #DBA507 · #8EC7D2 · #0D6986 · #07485B
    ========================================================================== */
 
 :root,
 [data-theme='light'] {
-	--bg-canvas: #fafbfd;
+	--palette-blue: #0288d1;
+	--palette-gold: #dba507;
+	--palette-aqua: #8ec7d2;
+	--palette-teal: #0d6986;
+	--palette-deep: #07485b;
+
+	--bg-canvas: #f6fafb;
 	--bg-surface: #ffffff;
-	--bg-subtle: #f1f5f9;
+	--bg-subtle: #eaf4f7;
 	--bg-elevated: #ffffff;
 
-	--ink-primary: #0f172a;
-	--ink-secondary: #334155;
-	--ink-muted: #526071;
+	--ink-primary: #07485b;
+	--ink-secondary: #2b5c6b;
+	--ink-muted: #527a87;
 
-	--border-subtle: #e2e8f0;
-	--border-strong: #cbd5e1;
+	--border-subtle: #d8ecf1;
+	--border-strong: #8ec7d2;
 
-	/* Refined Cobalt — pays homage to Jack's #245ca6 while ensuring strong contrast */
-	--accent: #1d4ed8;
-	--accent-hover: #1e40af;
-	--accent-soft: #eff6ff;
-	--accent-border: #bfdbfe;
+	--accent: #0288d1;
+	--accent-hover: #0d6986;
+	--accent-text: #0d6986;
+	--accent-soft: #e5f4fb;
+	--accent-border: #8ec7d2;
 
-	--success-ink: #065f46;
-	--success-bg: #ecfdf5;
-	--success-border: #a7f3d0;
+	--gold: #dba507;
+	--gold-soft: #fdf6df;
+	--gold-ink: #7a5900;
+	--gold-border: #edd074;
 
-	--warn-ink: #92400e;
-	--warn-bg: #fffbeb;
-	--warn-border: #fde68a;
+	--success-ink: #07485b;
+	--success-bg: #e3f4f7;
+	--success-border: #8ec7d2;
 
-	--shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-	--shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-	--shadow-lg: 0 16px 36px -10px rgba(15, 23, 42, 0.12);
+	--shadow-sm: 0 2px 8px rgba(7, 72, 91, 0.05);
+	--shadow-md: 0 10px 28px -6px rgba(7, 72, 91, 0.1), 0 4px 10px -4px rgba(7, 72, 91, 0.05);
+	--shadow-lg: 0 20px 44px -12px rgba(7, 72, 91, 0.14);
 
-	--grid-dot: rgba(15, 23, 42, 0.06);
+	--hero-glow-1: rgba(142, 199, 210, 0.28);
+	--hero-glow-2: rgba(219, 165, 7, 0.12);
 }
 
 [data-theme='dark'] {
-	--bg-canvas: #0b1120;
-	--bg-surface: #111827;
-	--bg-subtle: #1e293b;
-	--bg-elevated: #172033;
+	--palette-blue: #0288d1;
+	--palette-gold: #dba507;
+	--palette-aqua: #8ec7d2;
+	--palette-teal: #0d6986;
+	--palette-deep: #07485b;
 
-	--ink-primary: #f8fafc;
-	--ink-secondary: #cbd5e1;
-	--ink-muted: #94a3b8;
+	--bg-canvas: #041d26;
+	--bg-surface: #072c38;
+	--bg-subtle: #0b3c4d;
+	--bg-elevated: #0d4457;
 
-	--border-subtle: #1e293b;
-	--border-strong: #334155;
+	--ink-primary: #f0f8fa;
+	--ink-secondary: #c5e1e8;
+	--ink-muted: #8ec7d2;
 
-	--accent: #60a5fa;
-	--accent-hover: #93c5fd;
-	--accent-soft: rgba(59, 130, 246, 0.14);
-	--accent-border: rgba(96, 165, 250, 0.32);
+	--border-subtle: #0f4658;
+	--border-strong: #1c657c;
 
-	--success-ink: #6ee7b7;
-	--success-bg: rgba(16, 185, 129, 0.12);
-	--success-border: rgba(110, 231, 183, 0.25);
+	--accent: #0288d1;
+	--accent-hover: #24a2e8;
+	--accent-text: #8ec7d2;
+	--accent-soft: rgba(2, 136, 209, 0.2);
+	--accent-border: rgba(142, 199, 210, 0.35);
 
-	--warn-ink: #fcd34d;
-	--warn-bg: rgba(245, 158, 11, 0.12);
-	--warn-border: rgba(252, 211, 77, 0.25);
+	--gold: #dba507;
+	--gold-soft: rgba(219, 165, 7, 0.16);
+	--gold-ink: #f4ca52;
+	--gold-border: rgba(219, 165, 7, 0.38);
 
-	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-	--shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
-	--shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+	--success-ink: #8ec7d2;
+	--success-bg: rgba(142, 199, 210, 0.14);
+	--success-border: rgba(142, 199, 210, 0.32);
 
-	--grid-dot: rgba(148, 163, 184, 0.08);
+	--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+	--shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.42);
+	--shadow-lg: 0 20px 44px -12px rgba(0, 0, 0, 0.55);
+
+	--hero-glow-1: rgba(2, 136, 209, 0.18);
+	--hero-glow-2: rgba(219, 165, 7, 0.1);
 }
 
 /* ==========================================================================
-   Base Reset & Typography
+   Base Reset & Friendly Typography
    ========================================================================== */
 
 *,
@@ -82,9 +99,9 @@
 }
 
 html {
-	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	font-size: 16px;
-	line-height: 1.6;
+	line-height: 1.65;
 	color: var(--ink-primary);
 	background-color: var(--bg-canvas);
 	scroll-behavior: smooth;
@@ -96,6 +113,7 @@ html {
 	html {
 		scroll-behavior: auto;
 	}
+
 	*,
 	*::before,
 	*::after {
@@ -121,10 +139,11 @@ h1,
 h2,
 h3,
 h4 {
+	font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
 	margin: 0;
 	color: var(--ink-primary);
-	letter-spacing: -0.025em;
-	line-height: 1.2;
+	letter-spacing: -0.015em;
+	line-height: 1.22;
 }
 
 p {
@@ -133,23 +152,19 @@ p {
 }
 
 a {
-	color: var(--accent);
+	color: var(--accent-text);
 	text-decoration: none;
-	transition: color 0.15s ease;
+	transition: color 0.18s ease;
 }
 
 a:hover {
-	color: var(--accent-hover);
+	color: var(--accent);
 }
 
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2.5px solid var(--accent);
 	outline-offset: 3px;
-	border-radius: 4px;
-}
-
-.mono {
-	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	border-radius: 8px;
 }
 
 /* Skip Link for Keyboard Accessibility */
@@ -158,11 +173,11 @@ a:hover {
 	top: -100px;
 	left: 16px;
 	z-index: 1000;
-	padding: 10px 16px;
+	padding: 10px 18px;
 	background: var(--ink-primary);
 	color: var(--bg-canvas);
 	font-weight: 600;
-	border-radius: 8px;
+	border-radius: 999px;
 }
 
 .skip-link:focus {
@@ -175,50 +190,56 @@ a:hover {
 
 .container {
 	width: 100%;
-	max-width: 1120px;
+	max-width: 1080px;
 	margin: 0 auto;
 	padding-inline: 24px;
 }
 
 .container-narrow {
 	width: 100%;
-	max-width: 820px;
+	max-width: 780px;
 	margin: 0 auto;
 	padding-inline: 24px;
 }
 
 .section {
-	padding-block: 72px;
+	padding-block: 60px;
 }
 
 .eyebrow {
-	font-family: 'JetBrains Mono', ui-monospace, monospace;
-	font-size: 0.75rem;
-	font-weight: 600;
+	display: inline-block;
+	font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+	font-size: 0.8125rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	color: var(--accent);
+	color: var(--accent-text);
 }
 
-/* Buttons */
+/* Pill Buttons */
 .btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	padding: 11px 20px;
-	border-radius: 10px;
-	font-size: 0.9375rem;
-	font-weight: 600;
+	padding: 12px 24px;
+	border-radius: 999px;
+	font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+	font-size: 0.96rem;
+	font-weight: 700;
 	line-height: 1;
 	cursor: pointer;
-	border: 1px solid transparent;
+	border: 1.5px solid transparent;
 	transition:
-		background-color 0.16s ease,
-		border-color 0.16s ease,
-		color 0.16s ease,
-		transform 0.16s ease,
-		box-shadow 0.16s ease;
+		background-color 0.18s ease,
+		border-color 0.18s ease,
+		color 0.18s ease,
+		transform 0.18s ease,
+		box-shadow 0.18s ease;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
 }
 
 .btn:active {
@@ -228,21 +249,13 @@ a:hover {
 .btn-primary {
 	background-color: var(--accent);
 	color: #ffffff;
-}
-
-[data-theme='dark'] .btn-primary {
-	background-color: #2563eb;
-	color: #ffffff;
+	box-shadow: 0 4px 14px rgba(2, 136, 209, 0.25);
 }
 
 .btn-primary:hover {
 	background-color: var(--accent-hover);
 	color: #ffffff;
-}
-
-[data-theme='dark'] .btn-primary:hover {
-	background-color: #3b82f6;
-	color: #ffffff;
+	box-shadow: 0 6px 18px rgba(13, 105, 134, 0.3);
 }
 
 .btn-secondary {
@@ -254,13 +267,13 @@ a:hover {
 .btn-secondary:hover {
 	background-color: var(--bg-subtle);
 	color: var(--ink-primary);
-	border-color: var(--ink-muted);
+	border-color: var(--accent);
 }
 
 .btn-ghost {
 	background-color: transparent;
-	color: var(--ink-secondary);
-	padding-inline: 12px;
+	color: var(--accent-text);
+	padding-inline: 16px;
 }
 
 .btn-ghost:hover {
@@ -268,24 +281,29 @@ a:hover {
 	color: var(--ink-primary);
 }
 
-/* Badges & Tags */
+/* Soft Pill Tags */
 .tag {
 	display: inline-flex;
 	align-items: center;
-	padding: 4px 10px;
-	border-radius: 6px;
-	font-family: 'JetBrains Mono', ui-monospace, monospace;
-	font-size: 0.75rem;
-	font-weight: 500;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 600;
 	color: var(--ink-secondary);
 	background-color: var(--bg-subtle);
 	border: 1px solid var(--border-subtle);
 }
 
 .tag-accent {
-	color: var(--accent);
+	color: var(--accent-text);
 	background-color: var(--accent-soft);
 	border-color: var(--accent-border);
+}
+
+.tag-gold {
+	color: var(--gold-ink);
+	background-color: var(--gold-soft);
+	border-color: var(--gold-border);
 }
 
 /* ==========================================================================
@@ -297,14 +315,17 @@ a:hover {
 		background: #ffffff !important;
 		color: #000000 !important;
 	}
+
 	header,
 	footer,
 	.no-print {
 		display: none !important;
 	}
+
 	.section {
 		padding-block: 16px !important;
 	}
+
 	a {
 		color: #000000 !important;
 		text-decoration: none !important;

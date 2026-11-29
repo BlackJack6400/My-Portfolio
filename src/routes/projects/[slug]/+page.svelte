@@ -16,176 +16,133 @@
 </svelte:head>
 
 <article class="case-study">
-	<!-- Case Study Header -->
+	<!-- Header -->
 	<header class="cs-header">
-		<div class="container">
-			<a href="{base}/" class="back-link mono">← All Case Studies</a>
+		<div class="container-narrow">
+			<a href="{base}/" class="back-pill">← Back to Work</a>
 
 			<div class="cs-header-top">
 				<span class="tag tag-accent">{project.category}</span>
-				<span class="mono cs-org">{project.organization}</span>
+				<span class="cs-org">{project.organization} · {project.timeline}</span>
 			</div>
 
 			<h1 class="cs-title">{project.title}</h1>
 			<p class="cs-summary">{project.summary}</p>
 
-			<div class="meta-grid">
+			<div class="meta-strip">
 				<div class="meta-item">
-					<span class="mono meta-label">Role</span>
+					<span class="meta-label">Role</span>
 					<span class="meta-value">{project.role}</span>
 				</div>
 				<div class="meta-item">
-					<span class="mono meta-label">Timeline</span>
-					<span class="meta-value">{project.timeline}</span>
-				</div>
-				<div class="meta-item">
-					<span class="mono meta-label">Platform</span>
+					<span class="meta-label">Platform</span>
 					<span class="meta-value">{project.platform}</span>
 				</div>
 				<div class="meta-item">
-					<span class="mono meta-label">Focus Areas</span>
-					<div class="meta-tags">
-						{#each project.tags as tag}
-							<span class="tag">{tag}</span>
-						{/each}
-					</div>
+					<span class="meta-label">Focus</span>
+					<span class="meta-value">{project.tags.join(' · ')}</span>
 				</div>
 			</div>
 		</div>
 	</header>
 
-	<!-- Hero Visual + Executive Summary -->
+	<!-- Overview & Highlights -->
 	<section class="cs-overview">
-		<div class="container">
-			<div class="hero-visual-wrap">
-				<ProjectSchematic type={project.schematic} />
-				<p class="visual-caption mono">
-					UX Architecture Preview · Swap with high-resolution product visuals or interactive prototypes
-				</p>
-			</div>
+		<div class="container-narrow">
+			<ProjectSchematic type={project.schematic} />
 
-			<!-- TL;DR Executive Summary -->
-			<div class="tldr-card" id="overview">
-				<div class="tldr-header">
-					<span class="eyebrow">Executive Summary · 20-Second Read</span>
-				</div>
+			<!-- Quick Overview -->
+			<div class="tldr-card">
+				<span class="eyebrow">Quick Overview</span>
 				<div class="tldr-grid">
 					<div class="tldr-col">
-						<h3>The Problem</h3>
+						<h3>Problem</h3>
 						<p>{project.tldr.problem}</p>
 					</div>
 					<div class="tldr-col">
-						<h3>The Approach</h3>
+						<h3>What I Did</h3>
 						<p>{project.tldr.approach}</p>
 					</div>
 					<div class="tldr-col">
-						<h3>The Outcome</h3>
+						<h3>Result</h3>
 						<p>{project.tldr.outcome}</p>
 					</div>
 				</div>
 			</div>
 
-			<!-- Metrics Strip -->
-			<div class="metrics-grid">
-				{#each project.metrics as metric}
-					<div class="metric-card" class:placeholder={metric.placeholder}>
-						<span class="mono metric-label">{metric.label}</span>
-						<span class="metric-value">{metric.value}</span>
-						<p class="metric-detail">{metric.detail}</p>
+			<!-- Qualitative Highlights -->
+			<div class="highlights-grid">
+				{#each project.highlights as item}
+					<div class="highlight-card">
+						<span class="highlight-label">{item.label}</span>
+						<span class="highlight-value">{item.value}</span>
+						<p class="highlight-detail">{item.detail}</p>
 					</div>
 				{/each}
 			</div>
 		</div>
 	</section>
 
-	<!-- Main Narrative with Sticky TOC -->
+	<!-- Main Story -->
 	<section class="section cs-body">
-		<div class="container cs-layout">
-			<aside class="cs-toc" aria-label="Case study sections">
-				<div class="toc-inner">
-					<span class="mono toc-title">ON THIS PAGE</span>
-					<nav>
-						<a href="#overview">Executive Summary</a>
-						{#each project.sections as section}
-							<a href="#{section.id}">{section.eyebrow}</a>
-						{/each}
-						<a href="#artifacts">Artifacts & Screens</a>
-					</nav>
-				</div>
-			</aside>
+		<div class="container-narrow cs-content">
+			{#each project.sections as section}
+				<section id={section.id} class="cs-section">
+					<h2 class="cs-section-title">{section.title}</h2>
 
-			<div class="cs-content">
-				{#each project.sections as section}
-					<section id={section.id} class="cs-section">
-						<span class="eyebrow">{section.eyebrow}</span>
-						<h2 class="cs-section-title">{section.title}</h2>
+					{#if section.intro}
+						<p class="cs-intro">{section.intro}</p>
+					{/if}
 
-						{#if section.intro}
-							<p class="cs-intro">{section.intro}</p>
-						{/if}
+					{#if section.callout}
+						<div class="cs-callout">
+							<span class="callout-label">{section.callout.label}</span>
+							<p class="callout-text">{section.callout.text}</p>
+						</div>
+					{/if}
 
-						{#if section.callout}
-							<div class="cs-callout">
-								<span class="mono callout-label">{section.callout.label}</span>
-								<p class="callout-text">{section.callout.text}</p>
-							</div>
-						{/if}
-
-						{#if section.items}
-							<div class="cs-items">
-								{#each section.items as item}
-									<div class="cs-item">
-										<h3>{item.heading}</h3>
-										<p>{item.body}</p>
-									</div>
-								{/each}
-							</div>
-						{/if}
-					</section>
-				{/each}
-
-				<!-- Visual Artifacts Showcase -->
-				<section id="artifacts" class="cs-section">
-					<span class="eyebrow">Key Artifacts & Screens</span>
-					<h2 class="cs-section-title">Design & UX Deliverables</h2>
-					<p class="cs-intro">
-						Structured slots matching your current case study showcases—ready for updated, uncropped screenshots, flows, and before/after comparisons.
-					</p>
-
-					<div class="artifacts-list">
-						{#each project.artifacts as artifact, i}
-							<figure class="artifact-card">
-								<div class="artifact-placeholder">
-									<span class="mono artifact-badge">ARTIFACT 0{i + 1} · {artifact.aspect?.toUpperCase() ?? 'WIDE'}</span>
-									<div class="artifact-placeholder-title">{artifact.title}</div>
-									<p class="artifact-rec">
-										<strong>Recommended visual:</strong> {artifact.recommendation}
-									</p>
+					{#if section.items}
+						<div class="cs-items">
+							{#each section.items as item}
+								<div class="cs-item">
+									<h3>{item.heading}</h3>
+									<p>{item.body}</p>
 								</div>
-								<figcaption class="artifact-caption">
-									<strong>{artifact.title}:</strong> {artifact.caption}
-								</figcaption>
-							</figure>
-						{/each}
-					</div>
+							{/each}
+						</div>
+					{/if}
 				</section>
-			</div>
+			{/each}
+
+			<!-- Screens & Artifacts -->
+			<section id="artifacts" class="cs-section">
+				<h2 class="cs-section-title">Key Screens & Artifacts</h2>
+				<div class="artifacts-list">
+					{#each project.artifacts as artifact, i}
+						<figure class="artifact-card">
+							<div class="artifact-placeholder">
+								<span class="artifact-badge">Visual 0{i + 1}</span>
+								<div class="artifact-title">{artifact.title}</div>
+							</div>
+							<figcaption class="artifact-caption">{artifact.caption}</figcaption>
+						</figure>
+					{/each}
+				</div>
+			</section>
 		</div>
 	</section>
 
-	<!-- Next / Previous Case Study Navigation -->
+	<!-- Next / Previous -->
 	<nav class="cs-pagination" aria-label="Other case studies">
-		<div class="container pagination-grid">
+		<div class="container-narrow pagination-grid">
 			<a href="{base}/projects/{prevProject.slug}" class="page-nav-card">
-				<span class="mono nav-dir">← Previous Case Study</span>
+				<span class="nav-dir">← Previous</span>
 				<span class="nav-title">{prevProject.shortTitle}</span>
-				<span class="nav-cat">{prevProject.category}</span>
 			</a>
 
 			<a href="{base}/projects/{nextProject.slug}" class="page-nav-card next">
-				<span class="mono nav-dir">Next Case Study →</span>
+				<span class="nav-dir">Next →</span>
 				<span class="nav-title">{nextProject.shortTitle}</span>
-				<span class="nav-cat">{nextProject.category}</span>
 			</a>
 		</div>
 	</nav>
@@ -193,69 +150,77 @@
 
 <style>
 	.cs-header {
-		padding-block: 56px 40px;
-		border-bottom: 1px solid var(--border-subtle);
+		padding-block: 48px 32px;
 	}
 
-	.back-link {
-		display: inline-block;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--ink-muted);
+	.back-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 6px 14px;
+		border-radius: 999px;
+		background-color: var(--bg-surface);
+		border: 1px solid var(--border-subtle);
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.86rem;
+		font-weight: 700;
+		color: var(--ink-secondary);
 		margin-bottom: 24px;
 	}
 
-	.back-link:hover {
-		color: var(--accent);
+	.back-pill:hover {
+		background-color: var(--bg-subtle);
+		color: var(--ink-primary);
+		border-color: var(--border-strong);
 	}
 
 	.cs-header-top {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: 12px;
-		margin-bottom: 14px;
+		margin-bottom: 12px;
 	}
 
 	.cs-org {
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
+		font-weight: 600;
 		color: var(--ink-muted);
 	}
 
 	.cs-title {
-		font-size: clamp(2rem, 4.2vw, 3rem);
+		font-size: clamp(2rem, 4.4vw, 2.85rem);
 		font-weight: 800;
-		letter-spacing: -0.03em;
-		max-width: 900px;
 	}
 
 	.cs-summary {
-		margin-top: 16px;
-		font-size: 1.15rem;
-		line-height: 1.6;
-		max-width: 780px;
+		margin-top: 14px;
+		font-size: 1.12rem;
+		line-height: 1.65;
 		color: var(--ink-secondary);
 	}
 
-	.meta-grid {
+	.meta-strip {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 20px;
-		margin-top: 32px;
-		padding-top: 24px;
-		border-top: 1px solid var(--border-subtle);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+		margin-top: 28px;
+		padding: 18px 22px;
+		border-radius: 20px;
+		background-color: var(--bg-surface);
+		border: 1px solid var(--border-subtle);
 	}
 
 	.meta-item {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 4px;
 	}
 
 	.meta-label {
-		font-size: 0.7rem;
-		font-weight: 600;
+		font-size: 0.75rem;
+		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.04em;
 		color: var(--ink-muted);
 	}
 
@@ -265,190 +230,109 @@
 		color: var(--ink-primary);
 	}
 
-	.meta-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 5px;
-	}
-
 	/* Overview */
 	.cs-overview {
-		padding-top: 40px;
-	}
-
-	.hero-visual-wrap {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	.visual-caption {
-		font-size: 0.75rem;
-		color: var(--ink-muted);
-		text-align: center;
+		padding-top: 8px;
 	}
 
 	.tldr-card {
-		margin-top: 36px;
-		padding: 32px;
-		border-radius: 16px;
+		margin-top: 28px;
+		padding: 28px;
+		border-radius: 24px;
 		background-color: var(--bg-surface);
-		border: 1px solid var(--border-strong);
+		border: 1px solid var(--border-subtle);
 		box-shadow: var(--shadow-sm);
-		scroll-margin-top: 96px;
-	}
-
-	.tldr-header {
-		margin-bottom: 20px;
 	}
 
 	.tldr-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 28px;
+		gap: 24px;
+		margin-top: 16px;
 	}
 
 	.tldr-col h3 {
-		font-size: 0.95rem;
-		font-weight: 700;
-		margin-bottom: 8px;
+		font-size: 1rem;
+		font-weight: 800;
+		margin-bottom: 6px;
 	}
 
 	.tldr-col p {
 		font-size: 0.92rem;
-		line-height: 1.65;
+		line-height: 1.6;
 	}
 
-	.metrics-grid {
+	.highlights-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 18px;
-		margin-top: 20px;
+		gap: 16px;
+		margin-top: 18px;
 	}
 
-	.metric-card {
-		padding: 20px 22px;
-		border-radius: 14px;
+	.highlight-card {
+		padding: 20px;
+		border-radius: 20px;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--border-subtle);
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.highlight-label {
+		font-size: 0.76rem;
+		font-weight: 700;
+		color: var(--accent-text);
+	}
+
+	.highlight-value {
+		font-family: 'Nunito', sans-serif;
+		font-size: 1.2rem;
+		font-weight: 800;
+		color: var(--ink-primary);
+	}
+
+	.highlight-detail {
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
+
+	/* Body */
+	.cs-content {
+		display: flex;
+		flex-direction: column;
+		gap: 44px;
+	}
+
+	.cs-section-title {
+		font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+		font-weight: 800;
+	}
+
+	.cs-intro {
+		margin-top: 12px;
+		font-size: 1.02rem;
+		line-height: 1.7;
+	}
+
+	.cs-callout {
+		margin-top: 18px;
+		padding: 20px 24px;
+		border-radius: 20px;
+		background-color: var(--gold-soft);
+		border-left: 4px solid var(--gold);
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
 	}
 
-	.metric-card.placeholder {
-		border-style: dashed;
-		border-color: var(--accent-border);
-		background-color: var(--accent-soft);
-	}
-
-	.metric-label {
-		font-size: 0.7rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--ink-muted);
-	}
-
-	.metric-value {
-		font-size: 1.25rem;
-		font-weight: 800;
-		color: var(--ink-primary);
-		letter-spacing: -0.02em;
-	}
-
-	.metric-card.placeholder .metric-value {
-		color: var(--accent);
-	}
-
-	.metric-detail {
-		font-size: 0.85rem;
-		line-height: 1.5;
-	}
-
-	/* Body Layout */
-	.cs-layout {
-		display: grid;
-		grid-template-columns: 220px minmax(0, 1fr);
-		gap: 56px;
-		align-items: start;
-	}
-
-	.cs-toc {
-		position: sticky;
-		top: 96px;
-	}
-
-	.toc-inner {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		padding-right: 16px;
-		border-right: 1px solid var(--border-subtle);
-	}
-
-	.toc-title {
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: var(--ink-muted);
-	}
-
-	.cs-toc nav {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.cs-toc a {
-		font-size: 0.85rem;
-		color: var(--ink-secondary);
-		padding: 4px 0;
-	}
-
-	.cs-toc a:hover {
-		color: var(--accent);
-	}
-
-	.cs-content {
-		display: flex;
-		flex-direction: column;
-		gap: 56px;
-	}
-
-	.cs-section {
-		scroll-margin-top: 96px;
-	}
-
-	.cs-section-title {
-		font-size: clamp(1.5rem, 2.6vw, 1.875rem);
-		font-weight: 700;
-		margin-top: 8px;
-	}
-
-	.cs-intro {
-		margin-top: 14px;
-		font-size: 1.04rem;
-		line-height: 1.7;
-	}
-
-	.cs-callout {
-		margin-top: 22px;
-		padding: 22px 24px;
-		border-radius: 12px;
-		background-color: var(--accent-soft);
-		border-left: 4px solid var(--accent);
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
 	.callout-label {
-		font-size: 0.72rem;
-		font-weight: 700;
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.78rem;
+		font-weight: 800;
 		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--accent);
+		letter-spacing: 0.04em;
+		color: var(--gold-ink);
 	}
 
 	.callout-text {
@@ -461,105 +345,95 @@
 	.cs-items {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
-		margin-top: 24px;
+		gap: 14px;
+		margin-top: 18px;
 	}
 
 	.cs-item {
-		padding: 22px 24px;
-		border-radius: 12px;
+		padding: 20px 24px;
+		border-radius: 20px;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--border-subtle);
 	}
 
 	.cs-item h3 {
-		font-size: 1.0625rem;
-		font-weight: 700;
-		margin-bottom: 6px;
+		font-size: 1.06rem;
+		font-weight: 800;
+		margin-bottom: 5px;
 	}
 
 	.cs-item p {
-		font-size: 0.96rem;
-		line-height: 1.65;
+		font-size: 0.95rem;
+		line-height: 1.6;
 	}
 
 	/* Artifacts */
 	.artifacts-list {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
-		margin-top: 24px;
+		gap: 18px;
+		margin-top: 18px;
 	}
 
 	.artifact-card {
 		margin: 0;
-		border-radius: 14px;
+		border-radius: 20px;
 		overflow: hidden;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--border-subtle);
 	}
 
 	.artifact-placeholder {
-		padding: 36px 28px;
-		background-color: var(--bg-subtle);
-		background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
-		background-size: 16px 16px;
-		border-bottom: 1px solid var(--border-subtle);
+		padding: 36px 24px;
+		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		align-items: center;
+		text-align: center;
+		gap: 8px;
 	}
 
 	.artifact-badge {
-		font-size: 0.7rem;
-		font-weight: 600;
-		color: var(--accent);
-		width: fit-content;
-		padding: 3px 8px;
-		border-radius: 6px;
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--accent-text);
+		padding: 4px 12px;
+		border-radius: 999px;
 		background-color: var(--bg-surface);
-		border: 1px solid var(--border-subtle);
 	}
 
-	.artifact-placeholder-title {
-		font-size: 1.125rem;
-		font-weight: 700;
+	.artifact-title {
+		font-family: 'Nunito', sans-serif;
+		font-size: 1.12rem;
+		font-weight: 800;
 		color: var(--ink-primary);
-	}
-
-	.artifact-rec {
-		font-size: 0.875rem;
-		color: var(--ink-secondary);
-		max-width: 640px;
 	}
 
 	.artifact-caption {
-		padding: 16px 22px;
-		font-size: 0.875rem;
+		padding: 14px 20px;
+		font-size: 0.88rem;
 		color: var(--ink-secondary);
-	}
-
-	.artifact-caption strong {
-		color: var(--ink-primary);
+		text-align: center;
 	}
 
 	/* Pagination */
 	.cs-pagination {
-		padding-block: 24px 16px;
+		padding-block: 12px 24px;
 	}
 
 	.pagination-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 20px;
+		gap: 16px;
 	}
 
 	.page-nav-card {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
-		padding: 24px;
-		border-radius: 14px;
+		gap: 4px;
+		padding: 20px 24px;
+		border-radius: 20px;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--border-subtle);
 		transition:
@@ -569,7 +443,7 @@
 	}
 
 	.page-nav-card:hover {
-		border-color: var(--accent);
+		border-color: var(--border-strong);
 		box-shadow: var(--shadow-sm);
 		transform: translateY(-2px);
 	}
@@ -580,49 +454,23 @@
 	}
 
 	.nav-dir {
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--accent);
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.82rem;
+		font-weight: 800;
+		color: var(--accent-text);
 	}
 
 	.nav-title {
-		font-size: 1.15rem;
-		font-weight: 700;
+		font-family: 'Nunito', sans-serif;
+		font-size: 1.12rem;
+		font-weight: 800;
 		color: var(--ink-primary);
 	}
 
-	.nav-cat {
-		font-size: 0.85rem;
-		color: var(--ink-muted);
-	}
-
-	@media (max-width: 920px) {
-		.meta-grid,
+	@media (max-width: 760px) {
+		.meta-strip,
 		.tldr-grid,
-		.metrics-grid {
-			grid-template-columns: 1fr;
-		}
-		.cs-layout {
-			grid-template-columns: 1fr;
-			gap: 32px;
-		}
-		.cs-toc {
-			position: static;
-		}
-		.toc-inner {
-			border-right: none;
-			border-bottom: 1px solid var(--border-subtle);
-			padding-right: 0;
-			padding-bottom: 16px;
-		}
-		.cs-toc nav {
-			flex-direction: row;
-			flex-wrap: wrap;
-			gap: 12px;
-		}
-	}
-
-	@media (max-width: 600px) {
+		.highlights-grid,
 		.pagination-grid {
 			grid-template-columns: 1fr;
 		}

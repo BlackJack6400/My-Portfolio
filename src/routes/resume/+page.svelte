@@ -13,10 +13,9 @@
 
 <section class="section resume-page">
 	<div class="container-narrow">
-		<!-- Header -->
 		<header class="resume-header">
 			<div>
-				<span class="eyebrow">Curriculum Vitae</span>
+				<span class="eyebrow">Resume</span>
 				<h1 class="resume-name">{profile.fullName}</h1>
 				<p class="resume-subtitle">{profile.title} · {profile.location}</p>
 				<div class="contact-row">
@@ -35,15 +34,13 @@
 			</div>
 		</header>
 
-		<!-- Summary -->
 		<section class="resume-section">
 			<h2 class="section-heading">Summary</h2>
 			<p class="summary-text">{profile.resumeSummary}</p>
 		</section>
 
-		<!-- Core Competencies -->
 		<section class="resume-section">
-			<h2 class="section-heading">Core Competencies</h2>
+			<h2 class="section-heading">Skills</h2>
 			<div class="competency-grid">
 				{#each profile.competencies as item}
 					<span class="tag">{item}</span>
@@ -51,16 +48,15 @@
 			</div>
 		</section>
 
-		<!-- Experience -->
 		<section class="resume-section">
-			<h2 class="section-heading">Professional Experience</h2>
+			<h2 class="section-heading">Experience</h2>
 
 			<div class="company-list">
 				{#each profile.experience as company}
 					<div class="company-block">
 						<div class="company-header">
 							<h3 class="company-name">{company.company}</h3>
-							<span class="mono company-period">{company.period}</span>
+							<span class="company-period">{company.period}</span>
 						</div>
 
 						<div class="roles-timeline">
@@ -68,7 +64,7 @@
 								<div class="role-block">
 									<div class="role-header">
 										<h4 class="role-title">{role.title}</h4>
-										<span class="mono role-period">{role.period}</span>
+										<span class="role-period">{role.period}</span>
 									</div>
 									<ul class="role-highlights">
 										{#each role.highlights as bullet}
@@ -83,7 +79,6 @@
 			</div>
 		</section>
 
-		<!-- Education -->
 		<section class="resume-section">
 			<h2 class="section-heading">Education</h2>
 			<div class="education-grid">
@@ -91,7 +86,7 @@
 					<div class="edu-card">
 						<div class="edu-top">
 							<h3 class="edu-degree">{edu.degree}</h3>
-							<span class="mono edu-date">{edu.date}</span>
+							<span class="edu-date">{edu.date}</span>
 						</div>
 						<div class="edu-school">{edu.institution}</div>
 						{#if edu.note}
@@ -112,19 +107,19 @@
 		gap: 24px;
 		flex-wrap: wrap;
 		padding-bottom: 28px;
-		border-bottom: 1px solid var(--border-strong);
+		border-bottom: 1px solid var(--border-subtle);
 	}
 
 	.resume-name {
-		font-size: clamp(2rem, 4vw, 2.65rem);
+		font-size: clamp(2rem, 4vw, 2.6rem);
 		font-weight: 800;
-		margin-top: 6px;
+		margin-top: 4px;
 	}
 
 	.resume-subtitle {
 		margin-top: 6px;
-		font-size: 1.05rem;
-		font-weight: 500;
+		font-size: 1.04rem;
+		font-weight: 600;
 		color: var(--ink-secondary);
 	}
 
@@ -133,22 +128,23 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 10px;
-		margin-top: 12px;
-		font-size: 0.9rem;
+		margin-top: 10px;
+		font-size: 0.92rem;
 		color: var(--ink-muted);
 	}
 
 	.resume-section {
-		padding-top: 36px;
+		padding-top: 32px;
 	}
 
 	.section-heading {
-		font-size: 0.85rem;
-		font-family: 'JetBrains Mono', ui-monospace, monospace;
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.86rem;
+		font-weight: 800;
 		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--accent);
-		margin-bottom: 16px;
+		letter-spacing: 0.05em;
+		color: var(--accent-text);
+		margin-bottom: 14px;
 	}
 
 	.summary-text {
@@ -165,7 +161,7 @@
 	.company-list {
 		display: flex;
 		flex-direction: column;
-		gap: 36px;
+		gap: 32px;
 	}
 
 	.company-header {
@@ -175,25 +171,26 @@
 		gap: 12px;
 		padding-bottom: 10px;
 		border-bottom: 1px solid var(--border-subtle);
-		margin-bottom: 20px;
+		margin-bottom: 18px;
 	}
 
 	.company-name {
-		font-size: 1.35rem;
-		font-weight: 700;
+		font-size: 1.32rem;
+		font-weight: 800;
 	}
 
 	.company-period {
-		font-size: 0.8125rem;
+		font-size: 0.85rem;
+		font-weight: 600;
 		color: var(--ink-muted);
 	}
 
 	.roles-timeline {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 20px;
 		padding-left: 18px;
-		border-left: 2px solid var(--border-subtle);
+		border-left: 2.5px solid var(--border-strong);
 	}
 
 	.role-header {
@@ -202,16 +199,17 @@
 		align-items: baseline;
 		flex-wrap: wrap;
 		gap: 8px;
-		margin-bottom: 8px;
+		margin-bottom: 6px;
 	}
 
 	.role-title {
-		font-size: 1.0625rem;
-		font-weight: 700;
+		font-size: 1.06rem;
+		font-weight: 800;
 	}
 
 	.role-period {
-		font-size: 0.8rem;
+		font-size: 0.84rem;
+		font-weight: 600;
 		color: var(--ink-muted);
 	}
 
@@ -220,21 +218,21 @@
 		padding-left: 18px;
 		display: flex;
 		flex-direction: column;
-		gap: 7px;
+		gap: 6px;
 		color: var(--ink-secondary);
-		font-size: 0.96rem;
+		font-size: 0.95rem;
 		line-height: 1.6;
 	}
 
 	.education-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 16px;
+		gap: 14px;
 	}
 
 	.edu-card {
 		padding: 18px 20px;
-		border-radius: 12px;
+		border-radius: 18px;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--border-subtle);
 		display: flex;
@@ -251,18 +249,19 @@
 
 	.edu-degree {
 		font-size: 1rem;
-		font-weight: 700;
+		font-weight: 800;
 	}
 
 	.edu-date {
-		font-size: 0.75rem;
+		font-size: 0.78rem;
+		font-weight: 600;
 		color: var(--ink-muted);
 		flex-shrink: 0;
 	}
 
 	.edu-school {
 		font-size: 0.9rem;
-		font-weight: 500;
+		font-weight: 600;
 		color: var(--ink-secondary);
 	}
 

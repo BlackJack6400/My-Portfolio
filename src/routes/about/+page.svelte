@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-	<title>About & Contact — {profile.displayName}</title>
+	<title>About — {profile.displayName}</title>
 	<meta
 		name="description"
 		content="About Jack Galloway — Principal UX Designer, Cyberpsychology Ph.D. candidate, and frontend-fluent product thinker."
@@ -26,12 +26,12 @@
 <section class="section about-hero">
 	<div class="container-narrow">
 		<span class="eyebrow">About Me</span>
-		<h1 class="page-title">Psychology, systems thinking, and building things that work.</h1>
+		<h1 class="page-title">Psychology, systems thinking, and friendly craft.</h1>
 
 		<div class="bio-layout">
 			<div class="avatar-slot" aria-label="Portrait photo placeholder">
-				<span class="mono avatar-initials">JG</span>
-				<span class="avatar-hint">Drop headshot in /static/images/headshot.jpg</span>
+				<span class="avatar-initials">JG</span>
+				<span class="avatar-hint">Headshot</span>
 			</div>
 
 			<div class="bio-copy">
@@ -40,39 +40,30 @@
 				{/each}
 			</div>
 		</div>
-
-		<div class="bridge-card">
-			<span class="mono bridge-eyebrow">WHY THIS COMBINATION MATTERS</span>
-			<p>
-				Pairing a <strong>Ph.D. track in Cyberpsychology</strong> with <strong>7+ years of enterprise UX leadership</strong> and <strong>hands-on frontend engineering</strong> lets me move effortlessly between user behavior, product strategy, and technical execution.
-			</p>
-		</div>
 	</div>
 </section>
 
 <section class="section hobbies-section">
 	<div class="container-narrow">
-		<span class="eyebrow">Beyond the Screen</span>
-		<h2 class="section-heading">Interests & Hobbies</h2>
+		<span class="eyebrow">Beyond Work</span>
+		<h2 class="section-heading">Life Outside the Screen</h2>
 		<p class="hobbies-text">{profile.about.hobbies}</p>
 
 		<div class="photo-grid">
 			<figure class="photo-slot">
 				<div class="photo-box">
-					<span class="mono">PHOTO 01</span>
-					<span>Track Day / Autocross Mustang</span>
+					<span>Track Day Mustang</span>
 					<small>/static/images/mustang-track.jpg</small>
 				</div>
-				<figcaption>On the track — chasing clean lines and mechanical feel.</figcaption>
+				<figcaption>Chasing clean lines on the track.</figcaption>
 			</figure>
 
 			<figure class="photo-slot">
 				<div class="photo-box">
-					<span class="mono">PHOTO 02</span>
-					<span>Playing Drums Live</span>
+					<span>Playing Drums</span>
 					<small>/static/images/drums.jpg</small>
 				</div>
-				<figcaption>Behind the kit — playing along to favorite rock sets.</figcaption>
+				<figcaption>Playing along to favorite rock sets.</figcaption>
 			</figure>
 		</div>
 	</div>
@@ -80,27 +71,24 @@
 
 <section id="contact" class="section contact-section">
 	<div class="container-narrow">
-		<span class="eyebrow">Get in Touch</span>
-		<h2 class="section-heading">Let’s Talk About Your Team</h2>
-		<p class="contact-intro">
-			I’m actively exploring <strong>Principal / Senior UX Designer</strong>, <strong>Product Designer</strong>, and <strong>Design-Focused Product Manager</strong> opportunities. The fastest way to reach me is by email or LinkedIn.
-		</p>
-
 		<div class="contact-card">
-			<div class="contact-primary">
-				<span class="mono contact-label">DIRECT EMAIL</span>
-				<a href="mailto:{profile.email}" class="contact-email">{profile.email}</a>
-			</div>
+			<span class="eyebrow">Say Hello</span>
+			<h2 class="section-heading">Let’s Connect</h2>
+			<p class="contact-intro">
+				I’m open to Principal or Senior UX and Product Design roles. Email or LinkedIn is the fastest way to reach me.
+			</p>
+
+			<a href="mailto:{profile.email}" class="contact-email">{profile.email}</a>
 
 			<div class="quick-contact">
 				<a href="mailto:{profile.email}" class="btn btn-primary">Email Me →</a>
 				<button type="button" class="btn btn-secondary" onclick={copyEmail}>
-					{copied ? '✓ Email Copied' : 'Copy Email'}
+					{copied ? '✓ Copied!' : 'Copy Email'}
 				</button>
 				<a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
 					LinkedIn ↗
 				</a>
-				<a href="{base}/resume" class="btn btn-ghost">View Resume →</a>
+				<a href="{base}/resume" class="btn btn-ghost">Resume →</a>
 			</div>
 		</div>
 	</div>
@@ -108,43 +96,44 @@
 
 <style>
 	.page-title {
-		font-size: clamp(2rem, 4vw, 2.75rem);
+		font-size: clamp(2rem, 4vw, 2.7rem);
 		font-weight: 800;
-		margin-top: 8px;
+		margin-top: 6px;
 	}
 
 	.bio-layout {
 		display: grid;
-		grid-template-columns: 180px minmax(0, 1fr);
-		gap: 32px;
+		grid-template-columns: 164px minmax(0, 1fr);
+		gap: 28px;
 		align-items: start;
-		margin-top: 32px;
+		margin-top: 28px;
 	}
 
 	.avatar-slot {
 		aspect-ratio: 1;
-		border-radius: 18px;
-		background-color: var(--bg-subtle);
-		border: 1px dashed var(--border-strong);
+		border-radius: 28px;
+		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
+		border: 1.5px dashed var(--border-strong);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		text-align: center;
 		padding: 16px;
-		gap: 8px;
+		gap: 4px;
 	}
 
 	.avatar-initials {
-		font-size: 2rem;
-		font-weight: 700;
-		color: var(--accent);
+		font-family: 'Nunito', sans-serif;
+		font-size: 2.1rem;
+		font-weight: 800;
+		color: var(--accent-text);
 	}
 
 	.avatar-hint {
-		font-size: 0.72rem;
+		font-size: 0.78rem;
+		font-weight: 600;
 		color: var(--ink-muted);
-		line-height: 1.4;
 	}
 
 	.bio-copy {
@@ -152,31 +141,7 @@
 		flex-direction: column;
 		gap: 16px;
 		font-size: 1.04rem;
-		line-height: 1.75;
-	}
-
-	.bridge-card {
-		margin-top: 32px;
-		padding: 24px 26px;
-		border-radius: 14px;
-		background-color: var(--accent-soft);
-		border: 1px solid var(--accent-border);
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.bridge-eyebrow {
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		color: var(--accent);
-	}
-
-	.bridge-card p {
-		color: var(--ink-primary);
-		font-size: 0.98rem;
-		line-height: 1.65;
+		line-height: 1.7;
 	}
 
 	.hobbies-section {
@@ -186,38 +151,36 @@
 	}
 
 	.section-heading {
-		font-size: clamp(1.5rem, 2.8vw, 1.95rem);
-		font-weight: 700;
-		margin-top: 8px;
+		font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+		font-weight: 800;
+		margin-top: 4px;
 	}
 
 	.hobbies-text {
-		margin-top: 14px;
+		margin-top: 12px;
 		font-size: 1.02rem;
-		line-height: 1.75;
+		line-height: 1.7;
 	}
 
 	.photo-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
-		margin-top: 28px;
+		margin-top: 24px;
 	}
 
 	.photo-slot {
 		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: 8px;
 	}
 
 	.photo-box {
 		aspect-ratio: 4 / 3;
-		border-radius: 14px;
-		background-color: var(--bg-subtle);
-		background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
-		background-size: 16px 16px;
-		border: 1px dashed var(--border-strong);
+		border-radius: 22px;
+		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
+		border: 1.5px dashed var(--border-strong);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -226,17 +189,14 @@
 		padding: 20px;
 		gap: 6px;
 		color: var(--ink-primary);
-		font-weight: 600;
-	}
-
-	.photo-box .mono {
-		font-size: 0.7rem;
-		color: var(--accent);
+		font-family: 'Nunito', sans-serif;
+		font-weight: 800;
 	}
 
 	.photo-box small {
+		font-family: 'Plus Jakarta Sans', sans-serif;
 		font-size: 0.75rem;
-		font-weight: 400;
+		font-weight: 500;
 		color: var(--ink-muted);
 	}
 
@@ -249,43 +209,30 @@
 		scroll-margin-top: 80px;
 	}
 
-	.contact-intro {
-		margin-top: 12px;
-		font-size: 1.02rem;
-		line-height: 1.7;
-	}
-
 	.contact-card {
-		margin-top: 24px;
-		padding: 28px;
-		border-radius: 16px;
-		background-color: var(--bg-surface);
-		border: 1px solid var(--border-strong);
+		padding: 36px;
+		border-radius: 26px;
+		background: linear-gradient(135deg, var(--bg-surface), var(--accent-soft));
+		border: 1.5px solid var(--border-strong);
 		box-shadow: var(--shadow-sm);
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
+		gap: 12px;
 	}
 
-	.contact-primary {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-	}
-
-	.contact-label {
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		color: var(--ink-muted);
+	.contact-intro {
+		font-size: 1rem;
+		line-height: 1.65;
+		max-width: 540px;
 	}
 
 	.contact-email {
-		font-size: clamp(1.25rem, 2.5vw, 1.6rem);
-		font-weight: 700;
-		letter-spacing: -0.02em;
+		font-family: 'Nunito', sans-serif;
+		font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+		font-weight: 800;
 		color: var(--ink-primary);
 		word-break: break-word;
+		margin-block: 4px;
 	}
 
 	.contact-email:hover {
@@ -296,6 +243,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 10px;
+		margin-top: 6px;
 	}
 
 	@media (max-width: 680px) {
@@ -304,7 +252,10 @@
 			grid-template-columns: 1fr;
 		}
 		.avatar-slot {
-			max-width: 180px;
+			max-width: 150px;
+		}
+		.contact-card {
+			padding: 26px 22px;
 		}
 	}
 </style>

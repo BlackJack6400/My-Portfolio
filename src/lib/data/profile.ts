@@ -18,56 +18,42 @@ export interface EducationItem {
 }
 
 export interface Pillar {
-	number: string;
 	title: string;
 	description: string;
-	signals: string[];
 }
 
 export const profile = {
 	fullName: 'Jonathan “Jack” Galloway',
 	displayName: 'Jack Galloway',
 	shortName: 'JG',
-	title: 'Principal UX Designer & Product Systems Leader',
+	title: 'Principal UX Designer',
 	location: 'Austin, TX',
-	availability: 'Open to Principal/Senior UX, Product Design & Design-Focused PM roles',
+	availability: 'Open to Principal/Senior UX & Product Design roles',
 	phone: '408-612-5517',
 	email: 'j13galloway@gmail.com',
 	linkedin: 'https://www.linkedin.com/in/jgalloway13/',
-	heroHeadline: 'Turning operational complexity into intuitive, human-centered systems.',
+	heroHeadline: 'I turn complex tools into simple, friendly experiences.',
 	heroSubheadline:
-		'Principal UX Leader with 7+ years scaling enterprise SaaS platforms, 0→1 mobile ecosystems, and WCAG-accessible design systems—bridging behavioral research, systems architecture, and cross-functional product delivery.',
-	signals: [
-		'Enterprise SaaS & 0→1 Mobile',
-		'Design Systems & Governance',
-		'Ph.D. Candidate · Cyberpsychology',
-		'Frontend Architecture Fluent'
-	],
+		'Principal UX Designer with 7+ years designing enterprise SaaS, 0→1 mobile apps, and accessible design systems—grounded in psychology and hands-on frontend craft.',
 	pillars: [
 		{
-			number: '01',
-			title: 'Research-Grounded Product Strategy',
+			title: 'Research First',
 			description:
-				'I pair mixed-methods UX research—field shadowing, workflow audits, usability testing, and analytics—with behavioral psychology to identify the root problem before touching pixels.',
-			signals: ['Field Ethnography', 'Mixed-Methods Research', 'Cyberpsychology Lens']
+				'I shadow real users and map workflows before touching layouts so we solve the right problem.'
 		},
 		{
-			number: '02',
-			title: 'Scalable Systems & Governance',
+			title: 'Accessible Systems',
 			description:
-				'I architect multi-product design systems, semantic token frameworks, and governance rituals that elevate WCAG AA/AAA accessibility and accelerate engineering velocity.',
-			signals: ['Token Architecture', 'WCAG AA/AAA', 'Design-to-Code']
+				'I build clear component libraries and WCAG-ready tokens that help teams ship consistently.'
 		},
 		{
-			number: '03',
-			title: 'Cross-Functional Delivery & Ownership',
+			title: 'Design to Code',
 			description:
-				'Fluent in frontend engineering and product strategy, I align PMs, engineers, and executives around measurable user and business outcomes from 0→1 discovery through launch.',
-			signals: ['Product Strategy', 'Executive Alignment', 'Frontend Fluency']
+				'Fluent in frontend code, I partner closely with engineers and PMs from early ideas to launch.'
 		}
 	] satisfies Pillar[],
 	resumeSummary:
-		'Principal UX Leader with 7+ years of experience scaling enterprise SaaS platforms, multi-platform mobile apps, and company-wide design systems. Skilled at transforming operational complexity into intuitive, user-centered ecosystems that align cross-functional teams and drive measurable business growth.',
+		'Principal UX Designer with 7+ years scaling enterprise SaaS platforms, native mobile apps, and company-wide design systems. Focused on turning complex operational workflows into intuitive, accessible products.',
 	experience: [
 		{
 			company: 'Facilitron',
@@ -77,34 +63,31 @@ export const profile = {
 					title: 'Principal UX Designer',
 					period: 'July 2025 — Present',
 					highlights: [
-						'Led company-wide design system governance to accelerate feature delivery velocity across product, design, and engineering teams.',
-						'Directed design quality and product vision through cross-functional reviews, aligning product, engineering, and business goals with enterprise standards.',
-						'Architected an omnichannel web and native mobile experience unifying complex user journeys to boost engagement and platform retention.'
+						'Lead company-wide design system architecture, WCAG accessibility standards, and cross-team governance.',
+						'Guide product vision and design quality across web and native mobile initiatives.'
 					]
 				},
 				{
 					title: 'Senior UX Designer',
 					period: 'July 2022 — July 2025',
 					highlights: [
-						'Led a cross-functional UX and engineering team to ship 4 enterprise SaaS and mobile products on schedule and within scope.',
-						'Spearheaded 0→1 native mobile initiatives, driving adoption across a national customer base of enterprise clients and administrators.',
-						'Leveraged mixed-methods research—combining qualitative user testing with quantitative analytics—to streamline core workflows and increase user retention.'
+						'Led UX across 4 enterprise SaaS and native mobile launches from discovery through release.',
+						'Spearheaded 0→1 offline-first mobile workflows based on live field shadowing with inspectors.'
 					]
 				},
 				{
 					title: 'UX/UI Designer & Frontend Developer',
 					period: 'June 2021 — July 2022',
 					highlights: [
-						'Integrated modern UX patterns and technical frameworks to future-proof core enterprise products.',
-						'Presented wireframes, interactive prototypes, and product strategy directly to executive leadership.'
+						'Modernized core enterprise UI patterns and partnered directly with engineering on frontend implementation.',
+						'Presented prototypes and product direction to executive stakeholders.'
 					]
 				},
 				{
 					title: 'UX Designer Intern',
 					period: 'March 2020 — September 2020',
 					highlights: [
-						'Partnered with Marketing to audit and optimize public-facing web pages and facility reservation flows.',
-						'Created designs, prototypes, and early component explorations for stakeholder presentations.'
+						'Audited public web flows and built early prototypes for reservation experiences.'
 					]
 				}
 			]
@@ -117,8 +100,7 @@ export const profile = {
 					title: 'UX Designer',
 					period: 'March 2019 — June 2021',
 					highlights: [
-						'Directed end-to-end UX across iOS and web platforms to unify product architecture.',
-						'Engineered Angular web applications to optimize internal administrative workflows.'
+						'Unified UX across iOS and web platforms and built Angular admin tools for internal teams.'
 					]
 				}
 			]
@@ -129,7 +111,7 @@ export const profile = {
 			institution: 'Capitol Technology University',
 			degree: 'Ph.D. in Cyberpsychology',
 			date: 'Expected May 2028',
-			note: 'Research focus on human-computer interaction, cognitive load, and digital behavior.'
+			note: 'Focus on HCI, cognitive load, and digital behavior.'
 		},
 		{
 			institution: 'Arizona State University',
@@ -149,21 +131,20 @@ export const profile = {
 	] satisfies EducationItem[],
 	competencies: [
 		'Product Design & Strategy',
-		'Design Systems & Governance',
-		'UX Research & A/B Testing',
+		'Design Systems',
+		'Field & UX Research',
 		'Information Architecture',
 		'WCAG AA/AAA Accessibility',
 		'Interactive Prototyping',
-		'Frontend Architecture (Svelte, React, Angular)',
-		'Cross-Functional Leadership',
-		'Figma Variables & Architecture'
+		'Frontend (Svelte, React, Angular)',
+		'Figma Variables'
 	],
 	about: {
 		intro: [
-			'I am a Principal UX Designer and Product Systems Leader with 7+ years in the field. I have always been drawn to the intersection of human psychology and design—understanding how people think, decide, and navigate complex tools—so building a career around improving user experience was a natural fit.',
-			'I love to learn and constantly strive to expand my toolbox. Right now, I am pursuing my Ph.D. in Cyberpsychology while staying hands-on with frontend architecture (building this portfolio in Svelte alongside experience in React and Angular) so I can bridge design strategy and engineering reality.'
+			'Hi, I’m Jack—a Principal UX Designer with 7+ years of experience making complicated enterprise tools feel approachable. I’ve always loved the intersection of psychology and design: understanding how people think so software gets out of their way.',
+			'I’m currently pursuing a Ph.D. in Cyberpsychology while staying hands-on with frontend code (including building this site in Svelte). That mix helps me bridge user empathy, product thinking, and real-world engineering.'
 		],
 		hobbies:
-			'Outside of UX and research, I love working on and racing cars, building side-project apps with my brothers, and playing the drums. If I’m not on the track or behind my computer, I’m probably playing along to my favorite rock songs. Someday I’d love to restore a classic Mustang in my spare time—right after balancing school, work, and time with friends and family.'
+			'Outside of work, I love wrenching on and racing cars, building side-project apps with my brothers, and playing drums along to rock songs. Someday I’d love to restore a classic Mustang.'
 	}
 };

@@ -2,15 +2,14 @@ export type ProjectCategory =
 	| 'Design Systems'
 	| 'Enterprise Workflows'
 	| '0→1 Mobile'
-	| 'Product & Side Projects';
+	| 'Side Project';
 
 export type SchematicType = 'design-system' | 'scheduler' | 'inspection' | 'travelers';
 
-export interface CaseStudyMetric {
+export interface CaseStudyHighlight {
 	label: string;
 	value: string;
 	detail: string;
-	placeholder?: boolean;
 }
 
 export interface CaseStudyBlock {
@@ -20,7 +19,6 @@ export interface CaseStudyBlock {
 
 export interface CaseStudySection {
 	id: string;
-	eyebrow: string;
 	title: string;
 	intro?: string;
 	items?: CaseStudyBlock[];
@@ -33,7 +31,6 @@ export interface CaseStudySection {
 export interface CaseStudyArtifact {
 	title: string;
 	caption: string;
-	recommendation: string;
 	aspect?: 'wide' | 'tablet' | 'mobile';
 }
 
@@ -55,7 +52,7 @@ export interface ProjectCaseStudy {
 		approach: string;
 		outcome: string;
 	};
-	metrics: CaseStudyMetric[];
+	highlights: CaseStudyHighlight[];
 	sections: CaseStudySection[];
 	artifacts: CaseStudyArtifact[];
 }
@@ -63,139 +60,105 @@ export interface ProjectCaseStudy {
 export const projects: ProjectCaseStudy[] = [
 	{
 		slug: 'design-system',
-		title: 'Scaling Enterprise Consistency: The Facilitron Design System',
+		title: 'Facilitron Design System',
 		shortTitle: 'Facilitron Design System',
 		category: 'Design Systems',
-		tags: ['System Architecture', 'WCAG AA/AAA', 'Governance', 'Design-to-Code'],
-		role: 'Principal UX Designer (System Architecture, Governance, Cross-Team Adoption)',
+		tags: ['Design Systems', 'WCAG AA/AAA', 'Governance'],
+		role: 'Principal UX Designer',
 		timeline: '2024 — Present',
-		platform: 'Multi-Product Web & Native Mobile',
+		platform: 'Web & Native Mobile',
 		organization: 'Facilitron',
 		summary:
-			'Multi-product component architecture, WCAG accessibility overhaul, cross-team design governance, and design-to-code workflow optimization.',
-		impactHighlight: 'Elevated legacy palette from failing WCAG to widespread AA/AAA compliance',
+			'Rebuilt our multi-product design system from the ground up with accessible tokens, Light & Dark modes, and clear team governance.',
+		impactHighlight: 'Brought legacy palette from failing contrast to WCAG AA/AAA compliance',
 		schematic: 'design-system',
 		tldr: {
 			problem:
-				'Rapid product expansion created missing core components, fragmented ad-hoc UI across products, and a legacy color palette that failed baseline WCAG AA compliance.',
+				'Growing products lacked shared components and relied on a legacy palette that failed baseline WCAG AA contrast.',
 			approach:
-				'Rebuilt semantic color/typography/spacing tokens with Light & Dark modes, expanded and cataloged variant-driven Figma libraries, and instituted cross-team governance with engineering.',
+				'Rebuilt semantic tokens with Light/Dark modes, organized a variant-driven Figma library, and set up review rituals with engineering.',
 			outcome:
-				'Eliminated systemic accessibility blockers across core products, cut duplicate design work, and established a single source of truth shared by product and engineering.'
+				'Removed accessibility blockers across core products and gave design and engineering one shared source of truth.'
 		},
-		metrics: [
+		highlights: [
 			{
-				label: 'Accessibility Standard',
+				label: 'Accessibility',
 				value: 'WCAG AA → AAA',
-				detail: 'Full palette recalibrated to pass AA minimum, with most tokens achieving AAA.'
+				detail: 'Every semantic token passes AA, with most achieving AAA contrast.'
 			},
 			{
-				label: 'Token Architecture',
+				label: 'Token Library',
 				value: '138+ Variables',
-				detail: '101 color tokens, 10 typography tokens, and 27 spacing/number tokens with theme modes.'
+				detail: 'Colors, typography, and spacing built with Light & Dark mode parity.'
 			},
 			{
-				label: 'Team Adoption & Velocity',
-				value: 'Add Metric',
-				detail: 'e.g., "% reduction in UI QA defects or feature handoff time across N product squads"',
-				placeholder: true
+				label: 'Before → After',
+				value: 'Ad-hoc → Unified',
+				detail: 'Replaced one-off UI builds with documented, shared Figma & code patterns.'
 			}
 		],
 		sections: [
 			{
 				id: 'challenge',
-				eyebrow: '01 · Core Challenge',
-				title: 'Fragmentation and accessibility debt at enterprise scale',
-				intro:
-					'At Facilitron, I lead the end-to-end evolution and governance of our multi-product design system. As our product ecosystem expanded across web and native mobile, we hit two critical walls:',
+				title: 'The Challenge',
 				items: [
 					{
-						heading: 'The Component Void',
-						body: 'Product teams were frequently missing core reusable components, leading to ad-hoc UI creation, duplicated effort, and severe visual and behavioral fragmentation across products.'
+						heading: 'Missing Core Components',
+						body: 'Teams were recreating similar UI patterns independently, causing visual and interaction drift across products.'
 					},
 					{
-						heading: 'The Accessibility Failure',
-						body: 'A comprehensive audit revealed that our legacy color palette failed WCAG compliance—falling short even of baseline AA contrast ratios—creating real usability barriers for institutional and public-sector users.'
+						heading: 'Accessibility Debt',
+						body: 'A full audit showed our legacy colors failed baseline WCAG AA contrast—a major barrier for public-sector and school users.'
 					}
 				]
 			},
 			{
-				id: 'architecture',
-				eyebrow: '02 · System Overhaul',
-				title: 'Accessibility-first tokens and scalable component architecture',
-				intro:
-					'Rather than treating the system as a static sticker sheet, I architected a foundation built for inclusivity, scalability, and speed of adoption:',
+				id: 'solution',
+				title: 'What I Built',
 				items: [
 					{
-						heading: 'WCAG AA to AAA Color Refactor',
-						body: 'Systematically audited and rebuilt our semantic color tokens. Every token was recalibrated to meet at least WCAG AA contrast, with nearly the entire palette elevated to strict AAA compliance.'
+						heading: 'Accessible Token Architecture',
+						body: 'Recalibrated all semantic color tokens to pass WCAG AA/AAA and wired Light/Dark themes with Figma variables.'
 					},
 					{
-						heading: 'Scalable Component Cataloging',
-						body: 'Engineered a major expansion of the component library, organizing primitives and patterns into dedicated, structured Figma pages to drastically reduce discovery friction for designers.'
+						heading: 'Organized Component Library',
+						body: 'Structured primitives and patterns into dedicated Figma pages with clear states, variants, and usage guidelines.'
 					},
 					{
-						heading: 'Variable-Driven Light & Dark Modes',
-						body: 'Leveraged Figma variables and structured component variants for states, densities, and seamless light/dark mode toggling—making specs predictable for engineers and fast for designers.'
+						heading: 'Shared Governance Loop',
+						body: 'Created a lightweight review process with product and engineering so new patterns evolve intentionally.'
 					}
 				]
 			},
 			{
-				id: 'governance',
-				eyebrow: '03 · Governance & Handoff',
-				title: 'Bridging the execution gap between design and engineering',
-				intro:
-					'A design system only creates value when teams actually adopt it. To eliminate inconsistent engineering execution and close the handoff gap:',
+				id: 'outcome',
+				title: 'What Changed',
 				items: [
 					{
-						heading: 'In-Context Usage Guidelines',
-						body: 'Embedded clear documentation, anatomy rules, do/don’t examples, and exposed property variants directly inside Figma files so teams could build correctly on the first pass.'
+						heading: 'Accessible by Default',
+						body: 'Teams no longer have to manually check contrast—accessible color pairings are baked into the tokens.'
 					},
 					{
-						heading: 'Cross-Team Governance Loop',
-						body: 'Established a structured review and contribution loop with product and engineering stakeholders to govern new component proposals—ensuring the system scaled in sync with company goals rather than accumulating isolated debt.'
-					}
-				]
-			},
-			{
-				id: 'impact',
-				eyebrow: '04 · Impact',
-				title: 'Inclusive by default, faster by design',
-				items: [
-					{
-						heading: 'Accessibility Blockers Eliminated',
-						body: 'Achieved widespread WCAG AA/AAA compliance across core products, positioning Facilitron to meet strict public-sector and educational institution accessibility mandates.'
-					},
-					{
-						heading: 'Elevated Cross-Team Velocity',
-						body: 'Reduced duplicate design work and component hunting time through clean cataloging and standardized variant structures, creating a true single source of truth for the organization.'
+						heading: 'Faster, Cleaner Handoffs',
+						body: 'Shared naming and in-file documentation cut back-and-forth questions between designers and engineers.'
 					}
 				]
 			}
 		],
 		artifacts: [
 			{
-				title: 'Semantic Token & Variable Matrix',
-				caption:
-					'Variables used for colors, fonts, strokes, and spacing—integrated across components with Light and Dark mode parity.',
-				recommendation:
-					'Replace with a crisp, uncropped export of your semantic token architecture + before/after WCAG contrast ratio table.',
+				title: 'Semantic Token Matrix',
+				caption: 'Color, typography, and spacing variables with Light & Dark mode parity.',
 				aspect: 'wide'
 			},
 			{
-				title: 'Checkbox & Selection Control Matrix',
-				caption:
-					'Standardized interactive states (default, hover, focus-visible, checked, indeterminate, disabled) with keyboard & contrast specs.',
-				recommendation:
-					'Show the component anatomy and state matrix alongside a brief note on how it maps 1:1 to frontend code props.',
+				title: 'Selection Controls & States',
+				caption: 'Interactive states (hover, focus, checked, disabled) with keyboard & contrast specs.',
 				aspect: 'wide'
 			},
 			{
-				title: 'Input Field & Modal Pattern Specs',
-				caption:
-					'Form inputs, validation states, and modal dialog patterns built for high-density enterprise workflows.',
-				recommendation:
-					'Include a governance flowchart or contribution decision tree (e.g., "When to promote a local pattern to the core system").',
+				title: 'Forms & Modal Patterns',
+				caption: 'Reusable validation states and dialogs built for dense enterprise workflows.',
 				aspect: 'wide'
 			}
 		]
@@ -205,389 +168,292 @@ export const projects: ProjectCaseStudy[] = [
 		title: 'Employee Scheduler Redesign',
 		shortTitle: 'Employee Scheduler',
 		category: 'Enterprise Workflows',
-		tags: ['Workflow Optimization', 'Information Architecture', 'Direct Manipulation', 'Enterprise SaaS'],
+		tags: ['Enterprise SaaS', 'Workflow UX', 'Direct Manipulation'],
 		role: 'Senior / Principal UX Designer',
 		timeline: '2024',
-		platform: 'Enterprise Web Application',
+		platform: 'Enterprise Web App',
 		organization: 'Facilitron',
 		summary:
-			'Redesigning a high-density drag-and-drop scheduling workspace so operations managers can assign work orders quickly without losing context.',
-		impactHighlight: 'Transformed a high-friction scheduling grid into a self-explanatory, context-preserving workspace',
+			'Turned a confusing drag-and-drop scheduling grid into a clear, context-preserving workspace for daily operations.',
+		impactHighlight: 'Eliminated lost scroll context and made scheduling self-explanatory',
 		schematic: 'scheduler',
 		tldr: {
 			problem:
-				'Managers relied heavily on the drag-and-drop scheduler to assign work orders, but unclear filters, hidden job ordering, and lost scroll context made a core daily workflow slow and error-prone.',
+				'Managers struggled with ambiguous filters, an unclear job queue, and losing date/name headers whenever they scrolled.',
 			approach:
-				'Applied three UX principles—self-explanatory controls, persistent spatial orientation, and direct manipulation—to separate filter scopes, lock sticky headers/panels, and support in-place edits.',
+				'Scoped filters directly beside what they control, locked sticky headers and panels, and added direct drag-and-drop with hover previews.',
 			outcome:
-				'Reduced cognitive load and back-and-forth scrolling, enabling both new and experienced managers to assign, inspect, and update jobs confidently without assistance.'
+				'Managers can now scan, assign, and update daily work orders smoothly without losing their place or needing support.'
 		},
-		metrics: [
+		highlights: [
 			{
-				label: 'Primary Workflow',
-				value: 'Direct Manipulation',
-				detail: 'Drag-and-drop assignment with explicit drop targets, hover inspection, and inline modal edits.'
+				label: 'Interaction Shift',
+				value: 'Direct Drag & Drop',
+				detail: 'Clear drop zones, hover detail previews, and quick in-place modal edits.'
 			},
 			{
-				label: 'Spatial Orientation',
-				value: 'Zero Lost Context',
-				detail: 'Sticky work-order panel, sticky date headers, and collapsible employee directory.'
+				label: 'Spatial Context',
+				value: 'Always Visible',
+				detail: 'Sticky unassigned queue, sticky date headers, and collapsible technician list.'
 			},
 			{
-				label: 'Efficiency / Support Impact',
-				value: 'Add Metric',
-				detail: 'e.g., "Time-on-task reduction or drop in scheduler support tickets post-release"',
-				placeholder: true
+				label: 'Before → After',
+				value: 'Guesswork → Clarity',
+				detail: 'Separated queue vs. calendar filters so every control explains itself.'
 			}
 		],
 		sections: [
 			{
 				id: 'challenge',
-				eyebrow: '01 · Core Challenge',
-				title: 'A high-demand tool undermined by cognitive friction',
-				intro:
-					'Operations managers use the scheduler daily to match incoming work orders with technicians on a calendar. Despite high demand, even experienced users needed help completing routine scheduling tasks:',
+				title: 'What Was Broken',
 				items: [
 					{
-						heading: 'Ambiguous Filter Controls',
-						body: 'Users couldn’t tell what each filter affected—the job queue or the calendar—or discover that filters supported multi-selection.'
+						heading: 'Confusing Filters',
+						body: 'Managers couldn’t tell whether a filter affected the job queue or the calendar, or that multi-select was supported.'
 					},
 					{
-						heading: 'Opaque Job Queue',
-						body: 'It wasn’t clear which work orders were currently visible or how the list was sorted, forcing managers to hunt manually.'
-					},
-					{
-						heading: 'Lost Spatial Context',
-						body: 'Horizontal scrolling pushed the job queue and employee names off-screen; vertical scrolling hid date headers, making it easy to drop a job on the wrong day.'
-					},
-					{
-						heading: 'Excessive Back-and-Forth Scrolling',
-						body: 'Assigning multiple jobs required constant panning between the unassigned list and the calendar grid, slowing down batch scheduling.'
+						heading: 'Lost Context While Scrolling',
+						body: 'Scrolling horizontally hid the job queue and technician names; scrolling vertically hid the dates—making mis-drops easy.'
 					}
 				]
 			},
 			{
-				id: 'principles',
-				eyebrow: '02 · UX Strategy & Principles',
-				title: 'Clarity, persistent context, and direct action',
-				intro:
-					'The redesign centered on three interaction principles: make every control self-explanatory, keep users spatially oriented at all times, and let them act directly on the schedule:',
+				id: 'solution',
+				title: 'Key Design Decisions',
 				items: [
 					{
-						heading: 'Filters That Explain Themselves',
-						body: 'Separated job-list filters from calendar filters and placed each directly beside the content it controls. Added explicit labels, multi-select with “Select all,” and a dedicated date range filter.'
+						heading: 'Self-Explanatory Filters',
+						body: 'Placed queue filters and calendar filters directly beside the panels they control, with clear labels and multi-select.'
 					},
 					{
-						heading: 'Navigation That Preserves Context',
-						body: 'Locked the job list and calendar date headers as sticky regions during scroll. Introduced a focused 1-week calendar view with clear date headers and one-click jumps (Today, Last Week, Next Week).'
+						heading: 'Sticky Navigation & 1-Week Focus',
+						body: 'Locked the job list and date headers in place and added one-click jumps (Today, Last Week, Next Week).'
 					},
 					{
-						heading: 'An Adaptive Workspace',
-						body: 'Added a collapsible employee panel, a full-screen focus mode for heavy scheduling sessions, and tightened color and spacing hierarchy so active work orders stand out immediately.'
-					},
-					{
-						heading: 'Direct Manipulation & Progressive Disclosure',
-						body: 'Drag work-order cards directly onto an employee’s row with unmistakable drop targets; hover cards to inspect details without losing place; edit status, date, or assignee in-place via a lightweight modal.'
+						heading: 'Hover Previews & Inline Edits',
+						body: 'Let managers inspect work-order details on hover and edit status or assignee in-place without leaving the grid.'
 					}
 				]
 			},
 			{
-				id: 'impact',
-				eyebrow: '03 · Outcome',
-				title: 'Faster, lower-error daily operations',
+				id: 'outcome',
+				title: 'Takeaway',
 				callout: {
-					label: 'UX Lesson',
-					text: 'In enterprise scheduling tools, the biggest win rarely comes from adding features—it comes from eliminating spatial disorientation and making existing system state legible at a glance.'
-				},
-				items: [
-					{
-						heading: 'Self-Service Usability',
-						body: 'By separating filter scopes and introducing explicit drop cues and hover summaries, managers could schedule complex work orders without relying on tribal knowledge or support.'
-					}
-				]
+					label: 'Key Lesson',
+					text: 'In dense enterprise tools, the biggest win rarely comes from adding features—it comes from removing disorientation so system state is obvious at a glance.'
+				}
 			}
 		],
 		artifacts: [
 			{
-				title: 'Final Workspace — Sticky Grid & Direct Drag-and-Drop',
-				caption:
-					'Drag and drop work-order cards directly onto a technician’s row with clear drop zones and persistent date headers.',
-				recommendation:
-					'Add a side-by-side Before vs. After annotated comparison calling out the 4 pain points you solved.',
+				title: 'Sticky Grid & Direct Drag-and-Drop',
+				caption: 'Unassigned queue stays visible while dragging work orders onto technician rows.',
 				aspect: 'wide'
 			},
 			{
-				title: 'Progressive Disclosure — Hover Detail Popover',
-				caption:
-					'Inspecting site location, priority, and work-order metadata on hover without navigating away from the calendar.',
-				recommendation:
-					'Pair this with a short micro-interaction note on keyboard accessibility and error prevention.',
+				title: 'Hover Detail Preview',
+				caption: 'Inspect location, priority, and work-order info without navigating away.',
 				aspect: 'wide'
 			},
 			{
-				title: 'Scoped Multi-Select Filtering',
-				caption:
-					'Explicitly scoped condition filters with multi-select and clear active-state indicators.',
-				recommendation:
-					'Double-check the screenshot copy (fix "Narrrow your list" typo in the mockup) before uploading.',
+				title: 'Scoped Multi-Select Filters',
+				caption: 'Clear filter placement with visible active states.',
 				aspect: 'wide'
 			}
 		]
 	},
 	{
 		slug: 'inspection-app',
-		title: 'Inspection App: From Checklist to Offline-First Platform',
+		title: 'Offline-First Inspection Platform',
 		shortTitle: 'Inspection App',
 		category: '0→1 Mobile',
-		tags: ['0→1 Mobile', 'Field Research', 'Offline-First UX', 'Compliance Reporting'],
+		tags: ['0→1 Mobile', 'Field Research', 'Offline-First'],
 		role: 'Principal UX Designer',
 		timeline: '2023 — 2025',
-		platform: 'iOS / iPadOS Mobile & Web Admin',
+		platform: 'iOS / iPadOS & Web Admin',
 		organization: 'Facilitron',
 		summary:
-			'Evolving a rigid single-purpose checklist into a configurable, offline-first mobile and web platform built for high-stakes fire and life-safety inspections.',
-		impactHighlight: 'Eliminated paper cheat sheets and post-walkthrough report rebuilding through field-shadow research',
+			'Evolved a rigid single-use checklist into a flexible, offline-first mobile platform shaped by shadowing school fire inspectors.',
+		impactHighlight: 'Replaced paper cheat sheets and manual post-walkthrough report rebuilding',
 		schematic: 'inspection',
 		tldr: {
 			problem:
-				'Legacy v1 only supported one fixed checklist, broke down in poor connectivity, required too many taps per violation, and exported reports that failed fire marshal compliance review.',
+				'The v1 checklist broke offline, required too many taps per violation, and exported PDFs that failed fire marshal review.',
 			approach:
-				'Shadowed school fire inspectors in the field, then re-architected the platform around offline-first capture, pass-by-default exception logging, plain-language code templates, and a customizable report builder.',
+				'Shadowed fire inspectors on-site, then designed offline-first capture, pass-by-default logging, plain-language templates, and a custom report builder.',
 			outcome:
-				'Enabled inspectors to log hundreds of potential violations rapidly on-site, convert findings into pre-filled repair requests in one tap, and export compliance-ready reports directly from mobile.'
+				'Inspectors can log issues on-site with zero signal, turn findings into repair requests in one tap, and export compliance-ready reports from mobile.'
 		},
-		metrics: [
+		highlights: [
 			{
 				label: 'Research Method',
-				value: 'Live Field Shadowing',
-				detail: 'Walked real school fire inspections to uncover tap-count friction and paper workarounds.'
+				value: 'Field Shadowing',
+				detail: 'Walked live school fire inspections to uncover real-world tap fatigue.'
 			},
 			{
-				label: 'Field Architecture',
+				label: 'Architecture',
 				value: '100% Offline-First',
-				detail: 'Search, photo capture, filtering, and violation templates all work seamlessly without signal.'
+				detail: 'Search, photos, and violation templates work in basements and dead zones.'
 			},
 			{
-				label: 'Field Speed / Adoption',
-				value: 'Add Metric',
-				detail: 'e.g., "% faster inspection completion or # of districts/inspectors using fire inspection mode"',
-				placeholder: true
+				label: 'Before → After',
+				value: 'Paper → 1-Tap Flow',
+				detail: 'Turned multi-step duplicate entry into photo-first capture and 1-tap repairs.'
 			}
 		],
 		sections: [
 			{
-				id: 'problem',
-				eyebrow: '01 · Discovery & Field Research',
-				title: 'What shadowing a real school fire inspection revealed',
-				intro:
-					'The original v1 app only ran one fixed inspection type against a fixed rating scale. It had four structural gaps—rigid scope, schedule-only creation, fragile offline handling, and weak reporting—but walking an actual school fire inspection exposed the deepest UX failures:',
+				id: 'discovery',
+				title: 'What Field Shadowing Revealed',
 				callout: {
-					label: 'Key Field Insight',
-					text: 'Logging a single deficiency took so many taps (mark deficient → notes → camera → re-enter everything into a separate repair request) that inspectors abandoned the app mid-walkthrough, took raw camera photos, and rebuilt reports from memory later—relying on a handwritten cheat sheet to map plain-language issues like “blocked exit sign” to deep fire-code chapters.'
+					label: 'The Turning Point',
+					text: 'Logging one violation took so many taps that inspectors abandoned the app mid-walkthrough, snapped raw phone photos, and rebuilt reports from memory later using a handwritten paper cheat sheet.'
 				},
 				items: [
 					{
-						heading: 'Rigid Scope & Schedule Lock-In',
-						body: 'Organizations couldn’t run fire, playground, or general safety inspections, nor spin up an ad hoc inspection when walking a site.'
+						heading: 'Dead Zones Broke the Flow',
+						body: 'Basements and concrete school buildings dropped connections, blocking photo uploads and repair requests.'
 					},
 					{
-						heading: 'Fragile Connectivity in the Field',
-						body: 'Inspectors frequently walk basements, boiler rooms, and concrete schools with dead zones. Dropped connections blocked photo uploads and repair-request submissions.'
-					},
-					{
-						heading: 'Compliance-Failing Exports',
-						body: 'Generated reports merged multiple violations into a single row, repeated signature blocks on every page with dashed lines, lacked custom agency logos, and couldn’t be exported from a phone.'
+						heading: 'Exports Failed Compliance',
+						body: 'Legacy PDFs crammed multiple violations into one row and couldn’t be exported directly from a phone.'
 					}
 				]
 			},
 			{
-				id: 'platform',
-				eyebrow: '02 · Platform Architecture',
-				title: 'A configurable, offline-first system across web and mobile',
-				items: [
-					{
-						heading: 'Configurable Workflows',
-						body: 'Admins define standards, tasks, and rating scales that dynamically trigger follow-up steps—such as required reason codes, photos, comments, or pre-filled repair requests.'
-					},
-					{
-						heading: 'Actionable Daily Dashboard & Calendar',
-						body: 'Unified inspections and repair requests in one daily view grouped by property, filterable by region and priority, with quick search and two-tap ad hoc inspection creation.'
-					},
-					{
-						heading: 'Location Context & Bulk Actions',
-						body: 'Surfaced location-level history during walkthroughs so inspectors immediately see recurring vs. new issues, alongside bulk “mark good” actions so they only edit exceptions.'
-					},
-					{
-						heading: 'True Offline-First Execution',
-						body: 'Engineered search, photo capture, filtering, and template lookups to operate completely offline with automatic background sync once connectivity returns.'
-					},
-					{
-						heading: 'Audience-Driven Report Builder',
-						body: 'Built a drag-and-drop PDF/Excel report builder allowing admins to configure sections, grouping, and custom logos—plus selectable export sections and explicit completion sign-off states (Open → Pending Review → Complete).'
-					}
-				]
-			},
-			{
-				id: 'fire-workflow',
-				eyebrow: '03 · High-Stakes Use Case',
-				title: 'Designing the fire & life-safety inspection workflow',
-				intro:
-					'Fire inspections were the ultimate stress test: hundreds of possible code violations per building and strict review by a fire marshal.',
+				id: 'solution',
+				title: 'How We Rebuilt It',
 				items: [
 					{
 						heading: 'Pass by Default, Log by Exception',
-						body: 'Inspectors swipe to pass clean locations in a single gesture and only slow down when logging a violation.'
+						body: 'Inspectors swipe to pass clean rooms quickly and only slow down when logging a real violation.'
 					},
 					{
 						heading: 'Photo-First Capture & Plain-Language Templates',
-						body: 'Start directly from the camera or gallery, attach multiple photos, and pick from searchable, favorited code references or plain-language templates (“blocked exit sign”) that work offline—retiring paper cheat sheets.'
+						body: 'Start from the camera and pick searchable offline templates (“blocked exit sign”) instead of memorizing fire-code chapters.'
 					},
 					{
-						heading: 'From Finding to Fix in One Tap',
-						body: 'Converted logged violations into pre-filled repair requests carrying over photos, location, and comments automatically, plus confirmation/undo safeguards for fast field use.'
+						heading: 'One-Tap Repair Requests',
+						body: 'Convert any finding into a pre-filled repair request with photos and location already attached.'
 					},
 					{
-						heading: 'Re-Inspections & Compliance-Ready Reports',
-						body: 'Carried forward unresolved violations for follow-up visits and redesigned PDF exports with one row per violation, inline photos (no appendix cross-referencing), continuous end-of-report signature lines, custom branding, and direct mobile export.'
+						heading: 'Compliance-Ready Report Builder',
+						body: 'Redesigned exports with one violation per row, inline photos, custom agency logos, and direct mobile PDF export.'
 					}
 				]
 			}
 		],
 		artifacts: [
 			{
-				title: 'iPad Field Capture — Photo-First Violation Logging',
-				caption:
-					'Location view (Admin Building · Principal’s Office) with one-tap Camera, Gallery, and exception completion controls.',
-				recommendation:
-					'Ensure the top tab bar ("All Locations / With Violations Only") is uncropped and pair it with a field journey map.',
+				title: 'iPad Field Capture',
+				caption: 'Photo-first violation logging built for quick one-handed or tablet walkthroughs.',
 				aspect: 'tablet'
 			},
 			{
-				title: 'Unified Daily Schedule & Property Grouping',
-				caption:
-					'Calendar and inspection list combining scheduled inspections, overdue items, and color-coded repair requests.',
-				recommendation:
-					'Add a simple "Before vs. After Tap Count" diagram showing how you eliminated duplicate data entry.',
+				title: 'Daily Schedule & Property View',
+				caption: 'Unified view of inspections, overdue items, and linked repair requests.',
 				aspect: 'wide'
 			},
 			{
-				title: 'Compliance Report Redesign',
-				caption:
-					'One violation per row, inline photo evidence, custom agency logo, and direct mobile PDF export.',
-				recommendation:
-					'Show a blurred/anonymized Before vs. After PDF page so hiring managers immediately see the compliance transformation.',
+				title: 'Compliance Report Layout',
+				caption: 'One violation per row with inline photos and clean sign-off formatting.',
 				aspect: 'wide'
 			}
 		]
 	},
 	{
 		slug: 'travel-app',
-		title: 'Travelers: Collaborative Group Trip Planning',
+		title: 'Travelers: Group Trip Planning',
 		shortTitle: 'Travelers (Side Project)',
-		category: 'Product & Side Projects',
-		tags: ['Product Management', '0→1 Concept', 'Mobile UX', 'Full-Stack Prototyping'],
-		role: 'Product Manager, UX Designer, Engineer & QA',
-		timeline: 'Ongoing Side Project',
-		platform: 'Mobile App (iOS / Cross-Platform)',
-		organization: 'Independent Project',
+		category: 'Side Project',
+		tags: ['0→1 Product', 'Mobile UX', 'Full-Stack'],
+		role: 'PM, Designer & Engineer',
+		timeline: 'Ongoing',
+		platform: 'Mobile App',
+		organization: 'Personal Project',
 		summary:
-			'An end-to-end collaborative travel workspace designed and built as a side project to replace scattered group chats, spreadsheets, and maps.',
-		impactHighlight: 'Wearing every hat—product strategy, UX architecture, design system, and implementation',
+			'A collaborative mobile app I’m designing and building to replace messy group chats, spreadsheets, and scattered map pins.',
+		impactHighlight: 'End-to-end ownership across product roadmap, UX design, and code',
 		schematic: 'travelers',
 		tldr: {
 			problem:
-				'Group trip planning is chaotic and disproportionately burdens one organizer, fragmenting ideas, votes, itineraries, and expenses across group chats, spreadsheets, and map apps.',
+				'Group trip planning usually falls on one stressed organizer juggling chats, spreadsheets, and maps.',
 			approach:
-				'Defined the product roadmap, researched group travel friction, and designed a mobile-first workspace combining an upvotable Ideas Board, chronological daily agendas, and built-in cost splitting.',
+				'Designed a shared mobile workspace combining a lightweight Ideas Board, daily agendas, and built-in expense splitting.',
 			outcome:
-				'Created a cohesive, light/dark-mode mobile architecture with a clear phased roadmap (Explore, Cost Splitting, and AI-assisted itinerary creation).'
+				'A cohesive Light/Dark mobile product with a phased roadmap from core MVP to AI-assisted itinerary drafting.'
 		},
-		metrics: [
+		highlights: [
 			{
-				label: 'Product Scope',
+				label: 'Ownership',
 				value: 'End-to-End 0→1',
-				detail: 'Owned problem framing, roadmap prioritization, UX architecture, UI system, and engineering.'
+				detail: 'Product strategy, UX architecture, visual system, and implementation.'
 			},
 			{
-				label: 'Core Workflows',
-				value: '3 Pillars',
-				detail: 'Democratic Ideas Board, Contextual Daily Agendas, and Group Cost Splitting.'
+				label: 'Core Experience',
+				value: '3 Connected Flows',
+				detail: 'Shared Ideas Board, Daily Agenda timeline, and Group Cost Splitting.'
 			},
 			{
-				label: 'Validation Signal',
-				value: 'Add Metric',
-				detail: 'e.g., "Insights from N traveler interviews or beta test feedback from friends/family trips"',
-				placeholder: true
+				label: 'Before → After',
+				value: 'Scattered → Shared',
+				detail: 'Brings voting, schedules, and expenses into one calm mobile workspace.'
 			}
 		],
 		sections: [
 			{
 				id: 'problem',
-				eyebrow: '01 · Problem Space',
-				title: 'Why group travel breaks down before takeoff',
+				title: 'The Problem',
 				intro:
-					'Coordinating a trip with friends or family almost always falls onto a single overwhelmed organizer. Travelers bounce between messengers, spreadsheets, and map pins—causing casual ideas to vanish in chat history, group decisions to stall without consensus, and fragmented schedules to create decision fatigue on the trip itself.'
+					'Planning a group trip almost always turns into buried chat messages, stalled decisions, and one person stuck managing a spreadsheet.'
 			},
 			{
 				id: 'solution',
-				eyebrow: '02 · Product & UX Architecture',
-				title: 'Bridging spontaneous ideation with structured execution',
-				intro:
-					'Built as a single collaborative workspace, Travelers moves a group smoothly from “where should we go?” to a live daily itinerary:',
+				title: 'Product & UX Architecture',
 				items: [
 					{
-						heading: 'Democratic Ideation (Ideas Board)',
-						body: 'A shared Ideas Board with custom tagging and lightweight upvoting turns scattered suggestions into consensus-backed itinerary items.'
+						heading: 'Shared Ideas Board',
+						body: 'Everyone drops suggestions with tags and lightweight upvotes so the group reaches consensus naturally.'
 					},
 					{
-						heading: 'Contextual Daily Agendas',
-						body: 'Chronological event cards pair timing, locations, transit connections, and cost tracking in one scannable timeline.'
+						heading: 'Daily Agenda Timeline',
+						body: 'Clean chronological cards pair times, locations, transit, and costs in one easy-to-scan view.'
 					},
 					{
-						heading: 'High-Utility Mobile UX',
-						body: 'Designed a gesture-friendly mobile system with overlay bottom sheets, clear typographic hierarchy, and responsive Light/Dark modes suited for bright outdoor travel or late-night planning.'
+						heading: 'Built-In Cost Splitting',
+						body: 'Track shared expenses right next to itinerary events instead of opening a separate app.'
 					}
 				]
 			},
 			{
 				id: 'roadmap',
-				eyebrow: '03 · Product Roadmap & PM Lens',
-				title: 'Phased prioritization beyond the MVP',
+				title: 'Phased Roadmap',
 				items: [
 					{
-						heading: 'Phase 1 · Core Trip Workspace (Current)',
-						body: 'Trip creation, collaborator invites, shared Ideas Board, daily itineraries, and group cost splitting.'
+						heading: 'Phase 1 · Core Workspace (Now)',
+						body: 'Trip setup, invites, shared Ideas Board, daily itineraries, and expense splitting.'
 					},
 					{
-						heading: 'Phase 2 · Discovery & AI Assistance (Planned)',
-						body: 'Destination Explore feed, automated expense settlement, and AI-assisted trip drafting that turns group preferences into a starter itinerary.'
+						heading: 'Phase 2 · Discovery & AI (Next)',
+						body: 'Destination inspiration feed and AI-assisted starter itineraries based on group preferences.'
 					}
 				]
 			}
 		],
 		artifacts: [
 			{
-				title: 'My Trips Dashboard & Live Trip State',
-				caption:
-					'Active trip card highlighting dates, live status, and traveler roster alongside upcoming trips.',
-				recommendation:
-					'Show your product prioritization framework (e.g., MVP vs. Phase 2 matrix) to appeal strongly to Design-Focused PM hiring managers.',
+				title: 'My Trips Dashboard',
+				caption: 'Active trip overview showing live dates, status, and traveler roster.',
 				aspect: 'mobile'
 			},
 			{
-				title: 'Trip Details & Daily Event Agenda',
-				caption:
-					'Chronological itinerary view pairing schedules, locations, and quick-edit bottom sheets.',
-				recommendation:
-					'Highlight a key UX trade-off you made (e.g., how you kept voting lightweight without turning it into a complex polling tool).',
+				title: 'Daily Event Agenda',
+				caption: 'Chronological schedule with quick-edit bottom sheets.',
 				aspect: 'mobile'
 			},
 			{
 				title: 'Integrated Cost Splitting',
-				caption:
-					'Tracking shared trip expenses directly alongside itinerary events instead of in a separate spreadsheet.',
-				recommendation:
-					'Include a brief note on what you learned building it yourself as both PM and engineer.',
+				caption: 'Shared expenses tied directly to trip activities.',
 				aspect: 'mobile'
 			}
 		]

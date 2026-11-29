@@ -39,11 +39,8 @@
 <header class="site-header">
 	<div class="container header-inner">
 		<a href="{base}/" class="brand" onclick={() => (mobileOpen = false)}>
-			<span class="brand-mark mono" aria-hidden="true">JG</span>
-			<span class="brand-text">
-				<span class="brand-name">{profile.displayName}</span>
-				<span class="brand-role">Principal UX Designer</span>
-			</span>
+			<span class="brand-mark" aria-hidden="true">JG</span>
+			<span class="brand-name">{profile.displayName}</span>
 		</a>
 
 		<nav class="desktop-nav" aria-label="Primary navigation">
@@ -154,14 +151,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		height: 72px;
+		height: 70px;
 		gap: 16px;
 	}
 
 	.brand {
 		display: inline-flex;
 		align-items: center;
-		gap: 12px;
+		gap: 11px;
 		color: var(--ink-primary);
 	}
 
@@ -175,47 +172,50 @@
 		justify-content: center;
 		width: 36px;
 		height: 36px;
-		border-radius: 10px;
-		background-color: var(--ink-primary);
-		color: var(--bg-canvas);
-		font-size: 0.875rem;
-		font-weight: 700;
-		letter-spacing: -0.04em;
+		border-radius: 50%;
+		background-color: var(--palette-deep);
+		color: #f6fafb;
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.9rem;
+		font-weight: 800;
+		position: relative;
 	}
 
-	.brand-text {
-		display: flex;
-		flex-direction: column;
+	.brand-mark::after {
+		content: '';
+		position: absolute;
+		top: 2px;
+		right: 1px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background-color: var(--gold);
+		border: 2px solid var(--bg-canvas);
 	}
 
 	.brand-name {
-		font-size: 1rem;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
-	}
-
-	.brand-role {
-		font-size: 0.75rem;
-		color: var(--ink-muted);
-		line-height: 1.2;
+		font-family: 'Nunito', sans-serif;
+		font-size: 1.08rem;
+		font-weight: 800;
+		letter-spacing: -0.01em;
 	}
 
 	.desktop-nav {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: 6px;
 	}
 
 	.nav-link {
-		padding: 8px 14px;
-		border-radius: 8px;
-		font-size: 0.9375rem;
-		font-weight: 500;
+		padding: 8px 16px;
+		border-radius: 999px;
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.95rem;
+		font-weight: 700;
 		color: var(--ink-secondary);
 		transition:
-			background-color 0.15s ease,
-			color 0.15s ease;
+			background-color 0.16s ease,
+			color 0.16s ease;
 	}
 
 	.nav-link:hover {
@@ -224,9 +224,8 @@
 	}
 
 	.nav-link.active {
-		color: var(--accent);
+		color: var(--accent-text);
 		background-color: var(--accent-soft);
-		font-weight: 600;
 	}
 
 	.theme-toggle,
@@ -236,19 +235,19 @@
 		justify-content: center;
 		width: 38px;
 		height: 38px;
-		border-radius: 9px;
-		border: 1px solid var(--border-subtle);
+		border-radius: 999px;
+		border: 1.5px solid var(--border-subtle);
 		background-color: var(--bg-surface);
 		color: var(--ink-secondary);
 		cursor: pointer;
 		transition:
-			background-color 0.15s ease,
-			color 0.15s ease,
-			border-color 0.15s ease;
+			background-color 0.16s ease,
+			color 0.16s ease,
+			border-color 0.16s ease;
 	}
 
 	.theme-toggle {
-		margin-left: 8px;
+		margin-left: 6px;
 	}
 
 	.theme-toggle:hover,
@@ -274,16 +273,16 @@
 	}
 
 	.mobile-link {
-		padding: 10px 12px;
-		border-radius: 8px;
-		font-weight: 500;
+		padding: 10px 16px;
+		border-radius: 999px;
+		font-family: 'Nunito', sans-serif;
+		font-weight: 700;
 		color: var(--ink-secondary);
 	}
 
 	.mobile-link.active {
 		background-color: var(--accent-soft);
-		color: var(--accent);
-		font-weight: 600;
+		color: var(--accent-text);
 	}
 
 	@media (max-width: 720px) {
