@@ -31,6 +31,7 @@ export interface CaseStudySection {
 export interface CaseStudyArtifact {
 	title: string;
 	caption: string;
+	image?: string;
 	aspect?: 'wide' | 'tablet' | 'mobile';
 }
 
@@ -38,6 +39,7 @@ export interface ProjectCaseStudy {
 	slug: string;
 	title: string;
 	shortTitle: string;
+	tagline?: string;
 	category: ProjectCategory;
 	tags: string[];
 	role: string;
@@ -47,6 +49,8 @@ export interface ProjectCaseStudy {
 	summary: string;
 	impactHighlight: string;
 	schematic: SchematicType;
+	heroImage?: string;
+	heroFit?: 'cover' | 'contain';
 	tldr: {
 		problem: string;
 		approach: string;
@@ -72,6 +76,8 @@ export const projects: ProjectCaseStudy[] = [
 			'Rebuilt our multi-product design system from the ground up with accessible tokens, Light & Dark modes, and clear team governance.',
 		impactHighlight: 'Brought legacy palette from failing contrast to WCAG AA/AAA compliance',
 		schematic: 'design-system',
+		heroImage: '/images/DesignSystemHero.jpg',
+		heroFit: 'cover',
 		tldr: {
 			problem:
 				'Growing products lacked shared components and relied on a legacy palette that failed baseline WCAG AA contrast.',
@@ -147,18 +153,21 @@ export const projects: ProjectCaseStudy[] = [
 		],
 		artifacts: [
 			{
-				title: 'Semantic Token Matrix',
-				caption: 'Color, typography, and spacing variables with Light & Dark mode parity.',
+				title: 'Checkbox Component Matrix',
+				caption: 'Inactive, indeterminate, and active states mapped across default, hover, focus, and disabled.',
+				image: '/images/DesignSystem1.jpg',
 				aspect: 'wide'
 			},
 			{
-				title: 'Selection Controls & States',
-				caption: 'Interactive states (hover, focus, checked, disabled) with keyboard & contrast specs.',
+				title: 'Input Field Variants & States',
+				caption: 'Default, dropdown, error, success, filter, and search inputs across every interactive state.',
+				image: '/images/DesignSystem2.jpg',
 				aspect: 'wide'
 			},
 			{
-				title: 'Forms & Modal Patterns',
-				caption: 'Reusable validation states and dialogs built for dense enterprise workflows.',
+				title: 'Modal Dialog Patterns',
+				caption: 'Standard, warning, destructive, and confirmation dialogs built for enterprise consistency.',
+				image: '/images/DesignSystem3.jpg',
 				aspect: 'wide'
 			}
 		]
@@ -177,6 +186,8 @@ export const projects: ProjectCaseStudy[] = [
 			'Turned a confusing drag-and-drop scheduling grid into a clear, context-preserving workspace for daily operations.',
 		impactHighlight: 'Eliminated lost scroll context and made scheduling self-explanatory',
 		schematic: 'scheduler',
+		heroImage: '/images/SchedulerHero.jpg',
+		heroFit: 'cover',
 		tldr: {
 			problem:
 				'Managers struggled with ambiguous filters, an unclear job queue, and losing date/name headers whenever they scrolled.',
@@ -246,18 +257,21 @@ export const projects: ProjectCaseStudy[] = [
 		],
 		artifacts: [
 			{
-				title: 'Sticky Grid & Direct Drag-and-Drop',
-				caption: 'Unassigned queue stays visible while dragging work orders onto technician rows.',
+				title: 'Sticky Grid & Scoped Filters',
+				caption: 'Unassigned orders stay visible beside the 1-week schedule, with dedicated filters for each panel.',
+				image: '/images/Scheduler1.jpg',
 				aspect: 'wide'
 			},
 			{
 				title: 'Hover Detail Preview',
-				caption: 'Inspect location, priority, and work-order info without navigating away.',
+				caption: 'Inspect location, priority, and work-order dates on hover without leaving the calendar.',
+				image: '/images/Scheduler2.jpg',
 				aspect: 'wide'
 			},
 			{
-				title: 'Scoped Multi-Select Filters',
-				caption: 'Clear filter placement with visible active states.',
+				title: 'Inline Worker Availability',
+				caption: 'Add technician conditions like Sick or Vacation directly inside the schedule row.',
+				image: '/images/Scheduler3.jpg',
 				aspect: 'wide'
 			}
 		]
@@ -276,6 +290,8 @@ export const projects: ProjectCaseStudy[] = [
 			'Evolved a rigid single-use checklist into a flexible, offline-first mobile platform shaped by shadowing school fire inspectors.',
 		impactHighlight: 'Replaced paper cheat sheets and manual post-walkthrough report rebuilding',
 		schematic: 'inspection',
+		heroImage: '/images/InspectionHero.jpg',
+		heroFit: 'cover',
 		tldr: {
 			problem:
 				'The v1 checklist broke offline, required too many taps per violation, and exported PDFs that failed fire marshal review.',
@@ -345,26 +361,30 @@ export const projects: ProjectCaseStudy[] = [
 		],
 		artifacts: [
 			{
-				title: 'iPad Field Capture',
-				caption: 'Photo-first violation logging built for quick one-handed or tablet walkthroughs.',
+				title: 'Unified Mobile Calendar & Agenda',
+				caption: 'Daily mobile schedule combining inspections alongside Major and Emergency work orders.',
+				image: '/images/Inspection1.jpg',
+				aspect: 'mobile'
+			},
+			{
+				title: 'Location & Progress Overview',
+				caption: 'Structured building list tracking completion progress across campus properties.',
+				image: '/images/Inspection2.jpg',
 				aspect: 'tablet'
 			},
 			{
-				title: 'Daily Schedule & Property View',
-				caption: 'Unified view of inspections, overdue items, and linked repair requests.',
-				aspect: 'wide'
-			},
-			{
-				title: 'Compliance Report Layout',
-				caption: 'One violation per row with inline photos and clean sign-off formatting.',
-				aspect: 'wide'
+				title: 'Fire & Life Safety Inspection (iPad)',
+				caption: 'Expandable buildings with violation counts, photo badges, and a “With Violations Only” filter.',
+				image: '/images/Inspection3.jpg',
+				aspect: 'tablet'
 			}
 		]
 	},
 	{
-		slug: 'travel-app',
-		title: 'Travelers: Group Trip Planning',
-		shortTitle: 'Travelers (Side Project)',
+		slug: 'gomazi',
+		title: 'GoMazi',
+		shortTitle: 'GoMazi',
+		tagline: 'Together, every trip',
 		category: 'Side Project',
 		tags: ['0→1 Product', 'Mobile UX', 'Full-Stack'],
 		role: 'PM, Designer & Engineer',
@@ -372,9 +392,11 @@ export const projects: ProjectCaseStudy[] = [
 		platform: 'Mobile App',
 		organization: 'Personal Project',
 		summary:
-			'A collaborative mobile app I’m designing and building to replace messy group chats, spreadsheets, and scattered map pins.',
+			'Together, every trip — a collaborative mobile app I’m designing and building to replace messy group chats, spreadsheets, and scattered map pins.',
 		impactHighlight: 'End-to-end ownership across product roadmap, UX design, and code',
 		schematic: 'travelers',
+		heroImage: '/images/GoMazi_AppIcon.jpg',
+		heroFit: 'contain',
 		tldr: {
 			problem:
 				'Group trip planning usually falls on one stressed organizer juggling chats, spreadsheets, and maps.',
@@ -442,18 +464,33 @@ export const projects: ProjectCaseStudy[] = [
 		],
 		artifacts: [
 			{
+				title: 'Onboarding',
+				caption: 'Friendly welcome introducing collaborative group trip planning.',
+				image: '/images/gomazi_onboarding.jpg',
+				aspect: 'mobile'
+			},
+			{
 				title: 'My Trips Dashboard',
-				caption: 'Active trip overview showing live dates, status, and traveler roster.',
+				caption: 'Active and upcoming trips at a glance with dates and traveler details.',
+				image: '/images/gomazi_myTrips.jpg',
 				aspect: 'mobile'
 			},
 			{
-				title: 'Daily Event Agenda',
-				caption: 'Chronological schedule with quick-edit bottom sheets.',
+				title: 'Trip Details & Daily Agenda',
+				caption: 'Chronological schedule keeping activities, locations, and plans in one place.',
+				image: '/images/gomazi_tripDetail.jpg',
 				aspect: 'mobile'
 			},
 			{
-				title: 'Integrated Cost Splitting',
-				caption: 'Shared expenses tied directly to trip activities.',
+				title: 'Add Event Flow',
+				caption: 'Quick event creation for adding activities, times, and notes to a trip.',
+				image: '/images/gomazi_addEvent.jpg',
+				aspect: 'mobile'
+			},
+			{
+				title: 'Invite Travelers',
+				caption: 'Simple invite flow so everyone can collaborate on the trip together.',
+				image: '/images/gomazi_invite.jpg',
 				aspect: 'mobile'
 			}
 		]

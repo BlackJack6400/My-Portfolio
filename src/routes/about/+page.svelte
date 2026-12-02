@@ -51,17 +51,15 @@
 
 		<div class="photo-grid">
 			<figure class="photo-slot">
-				<div class="photo-box">
-					<span>Track Day Mustang</span>
-					<small>/static/images/mustang-track.jpg</small>
+				<div class="photo-frame">
+					<img src="{base}/images/mustang-track.png" alt="Track day Mustang on the circuit" loading="lazy" />
 				</div>
 				<figcaption>Chasing clean lines on the track.</figcaption>
 			</figure>
 
 			<figure class="photo-slot">
-				<div class="photo-box">
-					<span>Playing Drums</span>
-					<small>/static/images/drums.jpg</small>
+				<div class="photo-frame">
+					<img src="{base}/images/drums.jpg" alt="Jack playing drums live" loading="lazy" />
 				</div>
 				<figcaption>Playing along to favorite rock sets.</figcaption>
 			</figure>
@@ -176,28 +174,20 @@
 		gap: 8px;
 	}
 
-	.photo-box {
+	.photo-frame {
 		aspect-ratio: 4 / 3;
 		border-radius: 22px;
-		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
-		border: 1.5px dashed var(--border-strong);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: 20px;
-		gap: 6px;
-		color: var(--ink-primary);
-		font-family: 'Nunito', sans-serif;
-		font-weight: 800;
+		overflow: hidden;
+		background-color: var(--bg-subtle);
+		border: 1px solid var(--border-subtle);
+		box-shadow: var(--shadow-sm);
 	}
 
-	.photo-box small {
-		font-family: 'Plus Jakarta Sans', sans-serif;
-		font-size: 0.75rem;
-		font-weight: 500;
-		color: var(--ink-muted);
+	.photo-frame img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
 	}
 
 	.photo-slot figcaption {

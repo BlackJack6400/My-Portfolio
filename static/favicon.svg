@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="20" fill="#07485B"/>
-  <text x="31" y="42" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="-1" fill="#F6FAFB">JG</text>
-  <circle cx="50" cy="15" r="5" fill="#DBA507"/>
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+	<defs>
+		<image  width="33" height="28" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAcCAMAAADY3iYuAAAAAXNSR0IB2cksfwAAAZJQTFRFAQAAAAEAAAAA/v//////AAAB+P//9vn69fr6////9vr79fn69fr79vn69vr79fr79vr79vr69/v7+P7/////9vn69vr79fr6+fn/9Pr79vv79/r79fr7/v//9/r79/z89/v79vr79fn79fn79vr69/r89/v79vr79vr8+vr/9fr69fz8////////9/v79fn79vr79fj79fr69vz8////9vn6//7/9vr79/v79f//9vr79fr69vr69vn7+fn/9fn6+Pv79fr69vr79///9fr79vr79vn79vn79vn79fr69vv79vr79/n6////9/n8////9fj79/r89vr89fr69fr79///9/n69vr69/v79vr69fr79/v7///+9Pr7////9vn6+P//9vr79fr79fr69/r79vv79vr7+f//9///9vn79vn7+P//9vr69vr79vz9+Pv79/r89vn69vr79vz8/v//9vr7/v//9///9fr69/v79vr6/v//9vr8////9fn79fr79vv79vn89vr6////9fr69/r8jo+yiwAAAIZ0Uk5TAAAAEgYAJODOFTqBu9z36semfyUS4f/QKrr//58NfVR++7aF/156+l4vnk0TGEG3+YWfUgTaCI0+GcSaqIst1kackB/x8oitss9yy+ECXBeEXZLM7CDgpUJv7T0D6AHZIsju08DL/ikdr64jvsNRSJbfwFQDkQwhNUA4F2QN5+g8WaMQm2VVkdvpAAACRklEQVR4nFVTTWgTQRR+X3YTbJDVVhAssVCsxUsTW6viDwWxh1CkKEQigkeVisceWwq9eBSEgnhTEPEgsYqIaJFq/LdWC15sowetJ4uaIFU3s+t7b7ImmcPs25lvvve9782AACKeAmoajglhI8QkcgH8kcAxvLYG0fiuCJ7amAcrgW7TRqDKn3jIcwLLliP1m5daPiuiA7/catyvJVv7CcrRWSHyUJKlrh+641YtonXRUY7OCh9q+0AUblshr0xeQlV886l9QbK4JrPMh9aVKIht/8IKKlvneZH6lhJe65wodYxkUY7+v18ZkXolCZhbCwbFKNgSIXZ95KC95UXdl7BZadAtOrueocbRgMCqT6yD9izyX/dTauIQ11WHIESot6kYcewHZhXBOuJhEksIDrxnRMdD2xFnAAuZ2apm4Wotx+BbNqb3PpctiINvKJ6+F1XrJlFyTPY1G7Pzbk3D0EuedgvH/2qD4eecxaRv2yYzIh7uUE+HRf2+ace466Uje29Zjg1QDqnlcJHDzfM8HXnM0wBuqBm5YjVCHJ1bDZP91xHE8jPsuj+Iaww4jhlGZDXLiSfs2NBl14/19dzhPa98SHp7U9BZUXqywFH6gV7YU6V30QWzQ2s5Pc3/uYvWxxEUfLkizCo3Lf+Tsxx7xJGbu6AuGXLOAFft+UwPzhNGUeAT5fwUsaDouo9C23FOzMXYJcmaTl2pPYUQark1Xns7DhYwgsl6uyl6S9GLmpiis5houBC2sSai4VomMS4CTR3kmgaOf1jT1+NVVBwwAAAAAElFTkSuQmCC"/>
+	</defs>
+	<style>
+		.s0 { fill: #07485b } 
+	</style>
+	<path fill-rule="evenodd" class="s0" d="m20 0h24c11.05 0 20 8.95 20 20v24c0 11.05-8.95 20-20 20h-24c-11.05 0-20-8.95-20-20v-24c0-11.05 8.95-20 20-20z"/>
+	<use id="JG" href="#img1" x="14" y="19"/>
 </svg>

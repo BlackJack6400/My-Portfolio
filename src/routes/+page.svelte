@@ -1,23 +1,25 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { profile } from '$lib/data/profile';
-	import { projects, type ProjectCategory } from '$lib/data/projects';
-	import ProjectSchematic from '$lib/components/ProjectSchematic.svelte';
+	import { base } from "$app/paths";
+	import { profile } from "$lib/data/profile";
+	import { projects, type ProjectCategory } from "$lib/data/projects";
+	import ProjectSchematic from "$lib/components/ProjectSchematic.svelte";
 
-	type FilterOption = 'All' | ProjectCategory;
+	type FilterOption = "All" | ProjectCategory;
 
 	const categories: FilterOption[] = [
-		'All',
-		'Design Systems',
-		'Enterprise Workflows',
-		'0→1 Mobile',
-		'Side Project'
+		"All",
+		"Design Systems",
+		"Enterprise Workflows",
+		"0→1 Mobile",
+		"Side Project",
 	];
 
-	let activeCategory = $state<FilterOption>('All');
+	let activeCategory = $state<FilterOption>("All");
 
 	const filteredProjects = $derived(
-		activeCategory === 'All' ? projects : projects.filter((p) => p.category === activeCategory)
+		activeCategory === "All"
+			? projects
+			: projects.filter((p) => p.category === activeCategory),
 	);
 </script>
 
@@ -41,7 +43,9 @@
 			<div class="hero-actions">
 				<a href="#work" class="btn btn-primary">See My Work ↓</a>
 				<a href="{base}/resume" class="btn btn-secondary">Resume</a>
-				<a href="{base}/about#contact" class="btn btn-ghost">Say Hello →</a>
+				<a href="{base}/about#contact" class="btn btn-ghost">
+					Say Hello →
+				</a>
 			</div>
 		</div>
 	</div>
@@ -56,7 +60,11 @@
 				<h2 class="section-title">Case Studies</h2>
 			</div>
 
-			<div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+			<div
+				class="filter-bar"
+				role="tablist"
+				aria-label="Filter projects by category"
+			>
 				{#each categories as category}
 					<button
 						type="button"
@@ -76,16 +84,42 @@
 			{#each filteredProjects as project (project.slug)}
 				<a href="{base}/projects/{project.slug}" class="project-card">
 					<div class="project-visual">
-						<ProjectSchematic type={project.schematic} compact />
+						{#if project.heroImage}
+							<div
+								class="project-thumb"
+								class:is-contain={project.heroFit === "contain"}
+							>
+								<img
+									src="{base}{project.heroImage}"
+									alt={project.title}
+									loading="lazy"
+								/>
+							</div>
+						{:else}
+							<ProjectSchematic
+								type={project.schematic}
+								compact
+							/>
+						{/if}
 					</div>
 
 					<div class="project-body">
 						<div class="project-meta">
-							<span class="tag tag-accent">{project.category}</span>
-							<span class="project-org">{project.organization}</span>
+							<span class="tag tag-accent">
+								{project.category}
+							</span>
+							<span class="project-org">
+								{project.organization}
+							</span>
 						</div>
 
-						<h3 class="project-title">{project.title}</h3>
+						<h3 class="project-title">
+							{project.title}{#if project.tagline}
+								<span class="project-tagline">
+									· {project.tagline}
+								</span>
+							{/if}
+						</h3>
 						<p class="project-summary">{project.summary}</p>
 
 						<p class="project-outcome">{project.impactHighlight}</p>
@@ -123,12 +157,17 @@
 			<div>
 				<h2 class="cta-title">Want to chat about a role or project?</h2>
 				<p class="cta-desc">
-					I’m always happy to walk through my work, process, and design decisions.
+					I’m always happy to walk through my work, process, and
+					design decisions.
 				</p>
 			</div>
 			<div class="cta-actions">
-				<a href="{base}/about#contact" class="btn btn-primary">Get in Touch</a>
-				<a href="{base}/resume" class="btn btn-secondary">View Resume</a>
+				<a href="{base}/about#contact" class="btn btn-primary">
+					Get in Touch
+				</a>
+				<a href="{base}/resume" class="btn btn-secondary">
+					View Resume
+				</a>
 			</div>
 		</div>
 	</div>
@@ -138,9 +177,16 @@
 	/* Hero */
 	.hero {
 		padding-block: 76px 64px;
-		background:
-			radial-gradient(640px 320px at 12% 10%, var(--hero-glow-1), transparent 70%),
-			radial-gradient(480px 260px at 85% 20%, var(--hero-glow-2), transparent 70%);
+		background: radial-gradient(
+				640px 320px at 12% 10%,
+				var(--hero-glow-1),
+				transparent 70%
+			),
+			radial-gradient(
+				480px 260px at 85% 20%,
+				var(--hero-glow-2),
+				transparent 70%
+			);
 	}
 
 	.hero-content {
@@ -222,7 +268,7 @@
 		border: 1.5px solid var(--border-subtle);
 		background-color: var(--bg-surface);
 		color: var(--ink-secondary);
-		font-family: 'Nunito', sans-serif;
+		font-family: "Nunito", sans-serif;
 		font-size: 0.875rem;
 		font-weight: 700;
 		cursor: pointer;
@@ -244,7 +290,7 @@
 		border-color: var(--palette-deep);
 	}
 
-	:global([data-theme='dark']) .filter-pill.active {
+	:global([data-theme="dark"]) .filter-pill.active {
 		background-color: var(--accent);
 		border-color: var(--accent);
 	}
@@ -279,6 +325,53 @@
 
 	.project-visual {
 		margin-bottom: 18px;
+	}
+
+	.project-thumb {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		border-radius: 16px;
+		overflow: hidden;
+		background: linear-gradient(
+			145deg,
+			var(--bg-subtle),
+			var(--accent-soft)
+		);
+		border: 1px solid var(--border-subtle);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.project-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 0.25s ease;
+	}
+
+	.project-thumb.is-contain {
+		padding: 22px;
+	}
+
+	.project-thumb.is-contain img {
+		width: auto;
+		height: 100%;
+		max-width: 100%;
+		object-fit: contain;
+		border-radius: 24px;
+		box-shadow: var(--shadow-md);
+	}
+
+	.project-card:hover .project-thumb img {
+		transform: scale(1.02);
+	}
+
+	.project-tagline {
+		font-weight: 600;
+		color: var(--ink-muted);
+		font-size: 1rem;
 	}
 
 	.project-body {
@@ -326,7 +419,7 @@
 	}
 
 	.project-link {
-		font-family: 'Nunito', sans-serif;
+		font-family: "Nunito", sans-serif;
 		font-size: 0.92rem;
 		font-weight: 800;
 		color: var(--accent-text);
@@ -370,7 +463,7 @@
 		border-radius: 50%;
 		background-color: var(--gold-soft);
 		color: var(--gold-ink);
-		font-family: 'Nunito', sans-serif;
+		font-family: "Nunito", sans-serif;
 		font-size: 0.85rem;
 		font-weight: 800;
 	}
@@ -394,7 +487,11 @@
 		flex-wrap: wrap;
 		padding: 36px 40px;
 		border-radius: 26px;
-		background: linear-gradient(135deg, var(--bg-surface), var(--accent-soft));
+		background: linear-gradient(
+			135deg,
+			var(--bg-surface),
+			var(--accent-soft)
+		);
 		border: 1.5px solid var(--border-strong);
 		box-shadow: var(--shadow-sm);
 	}

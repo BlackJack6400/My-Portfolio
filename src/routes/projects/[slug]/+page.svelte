@@ -8,6 +8,9 @@
 	const project = $derived(data.project);
 	const prevProject = $derived(data.prevProject);
 	const nextProject = $derived(data.nextProject);
+	const isMobileGallery = $derived(
+		project.artifacts.length > 0 && project.artifacts.every((a) => a.aspect === 'mobile')
+	);
 </script>
 
 <svelte:head>
@@ -27,6 +30,9 @@
 			</div>
 
 			<h1 class="cs-title">{project.title}</h1>
+			{#if project.tagline}
+				<p class="cs-tagline">{project.tagline}</p>
+			{/if}
 			<p class="cs-summary">{project.summary}</p>
 
 			<div class="meta-strip">
@@ -49,7 +55,13 @@
 	<!-- Overview & Highlights -->
 	<section class="cs-overview">
 		<div class="container-narrow">
-			<ProjectSchematic type={project.schematic} />
+			{#if project.heroImage}
+				<div class="cs-hero-frame" class:is-contain={project.heroFit === 'contain'}>
+					<img src="{base}{project.heroImage}" alt={project.title} />
+				</div>
+			{:else}
+				<ProjectSchematic type={project.schematic} />
+			{/if}
 
 			<!-- Quick Overview -->
 			<div class="tldr-card">
@@ -117,14 +129,26 @@
 			<!-- Screens & Artifacts -->
 			<section id="artifacts" class="cs-section">
 				<h2 class="cs-section-title">Key Screens & Artifacts</h2>
-				<div class="artifacts-list">
+				<div class="artifacts-list" class:mobile-gallery={isMobileGallery}>
 					{#each project.artifacts as artifact, i}
-						<figure class="artifact-card">
-							<div class="artifact-placeholder">
-								<span class="artifact-badge">Visual 0{i + 1}</span>
-								<div class="artifact-title">{artifact.title}</div>
-							</div>
-							<figcaption class="artifact-caption">{artifact.caption}</figcaption>
+						<figure class="artifact-card" class:is-portrait={artifact.aspect === 'mobile' || artifact.aspect === 'tablet'}>
+							{#if artifact.image}
+								<div class="artifact-media" class:is-mobile={artifact.aspect === 'mobile'} class:is-tablet={artifact.aspect === 'tablet'}>
+									<img
+										src="{base}{artifact.image}"
+										alt={artifact.title}
+										loading="lazy"
+									/>
+								</div>
+							{:else}
+								<div class="artifact-placeholder">
+									<span class="artifact-badge">Visual 0{i + 1}</span>
+									<div class="artifact-title">{artifact.title}</div>
+								</div>
+							{/if}
+							<figcaption class="artifact-caption">
+								<strong>{artifact.title}</strong> — {artifact.caption}
+							</figcaption>
 						</figure>
 					{/each}
 				</div>
@@ -192,6 +216,14 @@
 		font-weight: 800;
 	}
 
+	.cs-tagline {
+		margin-top: 6px;
+		font-family: 'Nunito', sans-serif;
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--accent-text);
+	}
+
 	.cs-summary {
 		margin-top: 14px;
 		font-size: 1.12rem;
@@ -233,6 +265,38 @@
 	/* Overview */
 	.cs-overview {
 		padding-top: 8px;
+	}
+
+	.cs-hero-frame {
+		border-radius: 24px;
+		overflow: hidden;
+		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
+		border: 1px solid var(--border-subtle);
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.cs-hero-frame img {
+		width: 100%;
+		height: auto;
+		max-height: 460px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.cs-hero-frame.is-contain {
+		padding: 36px;
+	}
+
+	.cs-hero-frame.is-contain img {
+		width: auto;
+		max-width: 220px;
+		height: auto;
+		object-fit: contain;
+		border-radius: 36px;
+		box-shadow: var(--shadow-lg);
 	}
 
 	.tldr-card {
@@ -371,16 +435,66 @@
 	.artifacts-list {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
+		gap: 22px;
 		margin-top: 18px;
+	}
+
+	.artifacts-list.mobile-gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
 	}
 
 	.artifact-card {
 		margin: 0;
-		border-radius: 20px;
+		border-radius: 22px;
 		overflow: hidden;
 		background-color: var(--bg-surface);
 		border: 1px solid var(--border-subtle);
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.artifact-media {
+		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 16px;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+
+	.artifact-media img {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 12px;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.artifact-media.is-mobile {
+		padding: 22px 20px;
+	}
+
+	.artifact-media.is-mobile img {
+		width: auto;
+		max-width: 100%;
+		max-height: 480px;
+		border-radius: 18px;
+		box-shadow: var(--shadow-md);
+	}
+
+	.artifact-media.is-tablet {
+		padding: 22px 20px;
+	}
+
+	.artifact-media.is-tablet img {
+		width: auto;
+		max-width: 100%;
+		max-height: 560px;
+		border-radius: 14px;
+		box-shadow: var(--shadow-md);
 	}
 
 	.artifact-placeholder {
@@ -414,7 +528,11 @@
 		padding: 14px 20px;
 		font-size: 0.88rem;
 		color: var(--ink-secondary);
-		text-align: center;
+		line-height: 1.5;
+	}
+
+	.artifact-caption strong {
+		color: var(--ink-primary);
 	}
 
 	/* Pagination */
@@ -471,7 +589,8 @@
 		.meta-strip,
 		.tldr-grid,
 		.highlights-grid,
-		.pagination-grid {
+		.pagination-grid,
+		.artifacts-list.mobile-gallery {
 			grid-template-columns: 1fr;
 		}
 		.page-nav-card.next {
