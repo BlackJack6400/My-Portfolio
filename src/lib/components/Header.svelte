@@ -39,7 +39,13 @@
 <header class="site-header">
 	<div class="container header-inner">
 		<a href="{base}/" class="brand" onclick={() => (mobileOpen = false)}>
-			<span class="brand-mark" aria-hidden="true">JG</span>
+			<img
+				src="{base}/images/headshot.jpg"
+				alt=""
+				class="brand-avatar"
+				width="36"
+				height="36"
+			/>
 			<span class="brand-name">{profile.displayName}</span>
 		</a>
 
@@ -166,31 +172,15 @@
 		color: var(--ink-primary);
 	}
 
-	.brand-mark {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
+	.brand-avatar {
 		width: 36px;
 		height: 36px;
 		border-radius: 50%;
-		background-color: var(--palette-deep);
-		color: #f6fafb;
-		font-family: 'Nunito', sans-serif;
-		font-size: 0.9rem;
-		font-weight: 800;
-		position: relative;
-	}
-
-	.brand-mark::after {
-		content: '';
-		position: absolute;
-		top: 2px;
-		right: 1px;
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background-color: var(--gold);
-		border: 2px solid var(--bg-canvas);
+		object-fit: cover;
+		object-position: center 20%;
+		flex-shrink: 0;
+		border: 1.5px solid var(--border-strong);
+		display: block;
 	}
 
 	.brand-name {

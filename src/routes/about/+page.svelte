@@ -29,9 +29,8 @@
 		<h1 class="page-title">Psychology, systems thinking, and friendly craft.</h1>
 
 		<div class="bio-layout">
-			<div class="avatar-slot" aria-label="Portrait photo placeholder">
-				<span class="avatar-initials">JG</span>
-				<span class="avatar-hint">Headshot</span>
+			<div class="avatar-slot">
+				<img src="{base}/images/headshot.jpg" alt="Portrait of {profile.displayName}" />
 			</div>
 
 			<div class="bio-copy">
@@ -110,28 +109,18 @@
 	.avatar-slot {
 		aspect-ratio: 1;
 		border-radius: 28px;
-		background: linear-gradient(145deg, var(--bg-subtle), var(--accent-soft));
-		border: 1.5px dashed var(--border-strong);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: 16px;
-		gap: 4px;
+		overflow: hidden;
+		background-color: var(--bg-subtle);
+		border: 1px solid var(--border-subtle);
+		box-shadow: var(--shadow-sm);
 	}
 
-	.avatar-initials {
-		font-family: 'Nunito', sans-serif;
-		font-size: 2.1rem;
-		font-weight: 800;
-		color: var(--accent-text);
-	}
-
-	.avatar-hint {
-		font-size: 0.78rem;
-		font-weight: 600;
-		color: var(--ink-muted);
+	.avatar-slot img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 20%;
+		display: block;
 	}
 
 	.bio-copy {
