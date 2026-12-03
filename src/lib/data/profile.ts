@@ -37,19 +37,19 @@ export const profile = {
 		'Principal UX Designer with 7+ years designing enterprise SaaS, 0→1 mobile apps, and accessible design systems—grounded in psychology and hands-on frontend craft.',
 	pillars: [
 		{
-			title: 'Research First',
+			title: 'Field-Grounded Research',
 			description:
-				'I shadow real users and map workflows before touching layouts so we solve the right problem.'
+				'I shadow real users to see how they actually work—then adapt the workflow to their mental model instead of forcing ours.'
 		},
 		{
-			title: 'Accessible Systems',
+			title: 'Accessible, AI-Ready Systems',
 			description:
-				'I build clear component libraries and WCAG-ready tokens that help teams ship consistently.'
+				'I balance brand, WCAG AA/AAA standards, and component governance—including strict guidelines for engineering AI coding agents.'
 		},
 		{
-			title: 'Design to Code',
+			title: 'Pragmatic Product Delivery',
 			description:
-				'Fluent in frontend code, I partner closely with engineers and PMs from early ideas to launch.'
+				'Fluent in frontend code and PM trade-offs, I align marketing, product, and engineering around calm, high-impact releases.'
 		}
 	] satisfies Pillar[],
 	resumeSummary:
@@ -63,8 +63,8 @@ export const profile = {
 					title: 'Principal UX Designer',
 					period: 'July 2025 — Present',
 					highlights: [
-						'Lead company-wide design system architecture, WCAG accessibility standards, and cross-team governance.',
-						'Guide product vision and design quality across web and native mobile initiatives.'
+						'Lead company-wide design system architecture, WCAG AA/AAA accessibility standards, and cross-team governance.',
+						'Author design system guidelines for engineering AI coding agents to enforce codebase component reuse and flag net-new UI for UX review.'
 					]
 				},
 				{
@@ -72,7 +72,7 @@ export const profile = {
 					period: 'July 2022 — July 2025',
 					highlights: [
 						'Led UX across 4 enterprise SaaS and native mobile launches from discovery through release.',
-						'Spearheaded 0→1 offline-first mobile workflows based on live field shadowing with inspectors.'
+						'Pivoted the offline-first inspection app after live fire-safety shadowing—decoupling photo capture from tagging and adding AI violation suggestions.'
 					]
 				},
 				{

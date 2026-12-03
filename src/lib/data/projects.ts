@@ -35,6 +35,12 @@ export interface CaseStudyArtifact {
 	aspect?: 'wide' | 'tablet' | 'mobile';
 }
 
+export interface CaseStudyTradeOff {
+	label: string;
+	title: string;
+	body: string;
+}
+
 export interface ProjectCaseStudy {
 	slug: string;
 	title: string;
@@ -57,6 +63,7 @@ export interface ProjectCaseStudy {
 		outcome: string;
 	};
 	highlights: CaseStudyHighlight[];
+	tradeOff?: CaseStudyTradeOff;
 	sections: CaseStudySection[];
 	artifacts: CaseStudyArtifact[];
 }
@@ -98,11 +105,16 @@ export const projects: ProjectCaseStudy[] = [
 				detail: 'Colors, typography, and spacing built with Light & Dark mode parity.'
 			},
 			{
-				label: 'Before → After',
-				value: 'Ad-hoc → Unified',
-				detail: 'Replaced one-off UI builds with documented, shared Figma & code patterns.'
+				label: 'Governance',
+				value: 'Human + AI Rules',
+				detail: 'Figma reviews plus strict guidelines for engineering AI coding agents.'
 			}
 		],
+		tradeOff: {
+			label: 'Behind the Decision · Alignment & Governance',
+			title: 'Balancing bright brand colors, WCAG standards, and AI-assisted engineering',
+			body: 'Marketing wanted lighter colors that failed contrast, so I found a vibrant middle ground that still passes WCAG AA/AAA. To stop one-off UI created under engineering deadlines, I paired tighter design reviews with AI-agent documentation that instructs coding agents to reuse existing codebase components and flag any missing pattern for UX review.'
+		},
 		sections: [
 			{
 				id: 'challenge',
@@ -213,6 +225,11 @@ export const projects: ProjectCaseStudy[] = [
 				detail: 'Separated queue vs. calendar filters so every control explains itself.'
 			}
 		],
+		tradeOff: {
+			label: 'Key Trade-Off · Density vs. Clarity',
+			title: 'Defaulting to a focused 1-week view instead of showing everything at once',
+			body: 'Power users asked to see a full month and every worker simultaneously, which led to visual overload and mis-drops. I traded raw density for a focused 1-week grid paired with hover previews and collapsible panels—preserving spatial orientation without hiding critical detail.'
+		},
 		sections: [
 			{
 				id: 'challenge',
@@ -294,45 +311,46 @@ export const projects: ProjectCaseStudy[] = [
 		heroFit: 'cover',
 		tldr: {
 			problem:
-				'The v1 checklist broke offline, required too many taps per violation, and exported PDFs that failed fire marshal review.',
+				'Our original linear flow (open room → photo → log violation → save) clashed with how inspectors actually sweep buildings, broke offline, and exported non-compliant PDFs.',
 			approach:
-				'Shadowed fire inspectors on-site, then designed offline-first capture, pass-by-default logging, plain-language templates, and a custom report builder.',
+				'Shadowed fire safety teams in the field, then decoupled photo capture from violation tagging—saving photos to each location automatically and adding AI image scans that suggest likely violations.',
 			outcome:
-				'Inspectors can log issues on-site with zero signal, turn findings into repair requests in one tap, and export compliance-ready reports from mobile.'
+				'Significantly faster walkthroughs and higher inspection accuracy, with offline capture, 1-tap repair requests, and compliance-ready mobile exports.'
 		},
 		highlights: [
 			{
 				label: 'Research Method',
 				value: 'Field Shadowing',
-				detail: 'Walked live school fire inspections to uncover real-world tap fatigue.'
+				detail: 'Walked live school fire inspections and redesigned around their real two-phase process.'
 			},
 			{
 				label: 'Architecture',
-				value: '100% Offline-First',
-				detail: 'Search, photos, and violation templates work in basements and dead zones.'
+				value: 'Offline + AI Assist',
+				detail: 'Location-tagged photos work offline, with AI image scans suggesting likely violations.'
 			},
 			{
 				label: 'Before → After',
-				value: 'Paper → 1-Tap Flow',
-				detail: 'Turned multi-step duplicate entry into photo-first capture and 1-tap repairs.'
+				value: 'Rigid → Natural Flow',
+				detail: 'Decoupled photo sweeps from tagging—improving accuracy and walkthrough speed.'
 			}
 		],
+		tradeOff: {
+			label: 'Field Shadowing Pivot · Adapting to Real Workflows',
+			title: 'Decoupling photo capture from violation tagging—plus AI-suggested codes',
+			body: 'We originally built a strict per-room loop (open location → take photo → enter violation details → save). Shadowing fire safety teams revealed they actually sweep every room taking photos first, then sit down in the library afterward to link photos to violations. Instead of fighting their habit, we rebuilt the workflow to match it: photos auto-save to the location so there’s zero guesswork later, and an AI image scan suggests likely violations so inspectors don’t have to hunt through codes.'
+		},
 		sections: [
 			{
 				id: 'discovery',
 				title: 'What Field Shadowing Revealed',
-				callout: {
-					label: 'The Turning Point',
-					text: 'Logging one violation took so many taps that inspectors abandoned the app mid-walkthrough, snapped raw phone photos, and rebuilt reports from memory later using a handwritten paper cheat sheet.'
-				},
 				items: [
 					{
-						heading: 'Dead Zones Broke the Flow',
-						body: 'Basements and concrete school buildings dropped connections, blocking photo uploads and repair requests.'
+						heading: 'Two-Phase Field Behavior',
+						body: 'Inspectors don’t stop in every room to fill out forms—they photograph issues quickly across the whole building, then tag violations together afterward.'
 					},
 					{
-						heading: 'Exports Failed Compliance',
-						body: 'Legacy PDFs crammed multiple violations into one row and couldn’t be exported directly from a phone.'
+						heading: 'Dead Zones & Compliance Gaps',
+						body: 'Basements and concrete schools dropped signal mid-walkthrough, and legacy PDFs failed fire marshal formatting standards.'
 					}
 				]
 			},
@@ -341,12 +359,12 @@ export const projects: ProjectCaseStudy[] = [
 				title: 'How We Rebuilt It',
 				items: [
 					{
-						heading: 'Pass by Default, Log by Exception',
-						body: 'Inspectors swipe to pass clean rooms quickly and only slow down when logging a real violation.'
+						heading: 'Location-Tagged Photo Sweeps',
+						body: 'Capture as many photos as needed per room and link them to violations whenever it’s convenient—never guessing which room a photo came from.'
 					},
 					{
-						heading: 'Photo-First Capture & Plain-Language Templates',
-						body: 'Start from the camera and pick searchable offline templates (“blocked exit sign”) instead of memorizing fire-code chapters.'
+						heading: 'AI-Suggested Violations',
+						body: 'An AI scan of each captured photo surfaces likely violations automatically, eliminating manual searching through fire codes.'
 					},
 					{
 						heading: 'One-Tap Repair Requests',
@@ -422,6 +440,11 @@ export const projects: ProjectCaseStudy[] = [
 				detail: 'Brings voting, schedules, and expenses into one calm mobile workspace.'
 			}
 		],
+		tradeOff: {
+			label: 'Key Trade-Off · MVP Scope Discipline',
+			title: 'Cutting booking integrations, chat, and AI drafting from Phase 1',
+			body: 'Wearing the PM, designer, and engineer hats, it was tempting to build everything at once. I deliberately deferred bookings, live chat, and AI trip generation so Phase 1 could nail a calm, dependable core loop: trips, shared agendas, invites, and expense splitting.'
+		},
 		sections: [
 			{
 				id: 'problem',

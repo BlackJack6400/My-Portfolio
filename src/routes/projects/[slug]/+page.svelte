@@ -92,6 +92,14 @@
 					</div>
 				{/each}
 			</div>
+
+			{#if project.tradeOff}
+				<aside class="tradeoff-card" aria-label={project.tradeOff.label}>
+					<span class="tradeoff-label">{project.tradeOff.label}</span>
+					<h2 class="tradeoff-title">{project.tradeOff.title}</h2>
+					<p class="tradeoff-body">{project.tradeOff.body}</p>
+				</aside>
+			{/if}
 		</div>
 	</section>
 
@@ -359,6 +367,39 @@
 	.highlight-detail {
 		font-size: 0.86rem;
 		line-height: 1.5;
+	}
+
+	.tradeoff-card {
+		margin-top: 20px;
+		padding: 24px 28px;
+		border-radius: 22px;
+		background: linear-gradient(135deg, var(--gold-soft), var(--bg-surface));
+		border: 1.5px solid var(--gold-border);
+		border-left: 5px solid var(--gold);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.tradeoff-label {
+		font-family: 'Nunito', sans-serif;
+		font-size: 0.78rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--gold-ink);
+	}
+
+	.tradeoff-title {
+		font-size: 1.18rem;
+		font-weight: 800;
+		color: var(--ink-primary);
+	}
+
+	.tradeoff-body {
+		font-size: 0.96rem;
+		line-height: 1.65;
+		color: var(--ink-secondary);
 	}
 
 	/* Body */
